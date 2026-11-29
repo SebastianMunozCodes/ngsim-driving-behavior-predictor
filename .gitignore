@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NGSIM datasets
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+# macOS system files
+.DS_Store
+
+# Saved machine learning models
+*.pkl
+*.joblib
+*.keras
+*.h5
+*.pt
+*.pth
+
+# Local VS Code settings
+.vscode/
