@@ -3,6 +3,7 @@ from pathlib import Path
 from src.data_loader import load_data
 from src.preprocessing import preprocess_data
 from src.target_construction import construct_targets
+from src.feature_engineering import engineer_features
 
 def main():
     project_root = Path(__file__).resolve().parent
@@ -59,6 +60,43 @@ def main():
     # Export labeled dataset
     labeled_df.to_csv(labeled_data_path, index=False)
     print("\nPrediction target construction completed successfully.")
+
+    # Construct engineered features
+    print("\nEngineering features...")
+    featured_df = engineer_features(cleaned_df)
+
+    print("Feature-engineered dataset shape:", featured_df.shape)
+    print("Engineered features:", featured_df.shape[1] - cleaned_df.shape[1])
+
+    # Combine engineered features with prediction targets
+    final_df = featured_df.merge(
+        labeled_df[[
+            "Vehicle_ID",
+            "Global_Time",
+            "target_speed_3s",
+            "target_lane_change_3s"
+        ]],
+        on=["Vehicle_ID", "Global_Time"],
+        how="inner",
+        validate="one_to_one"
+    )
+
+    # Verify final dataset
+    print("\nFinal Dataset Verification:")
+    print("Shape:", final_df.shape)
+    print("Unique vehicles:", final_df["Vehicle_ID"].nunique())
+    print("Observations removed:", len(cleaned_df) - len(final_df))
+    print("Missing values:", final_df.isna().sum().sum())
+    print("Duplicate observations:",
+        final_df.duplicated(subset=["Vehicle_ID", "Global_Time"]).sum())
+
+    print("\nFinal Classification Target Distribution:")
+    print(final_df["target_lane_change_3s"].value_counts())
+
+    print("\nFinal Classification Target Proportions:")
+    print(final_df["target_lane_change_3s"].value_counts(normalize=True))
+
+    print("\nFeature engineering completed successfully.")
 
 if __name__ == "__main__":
     main()
