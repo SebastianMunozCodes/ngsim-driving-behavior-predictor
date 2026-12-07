@@ -1,0 +1,415 @@
+Loading raw dataset...
+Raw dataset shape: (332936, 25)
+
+Preprocessing dataset...
+All data validation checks passed.
+Processed dataset shape: (332936, 18)
+
+Data preprocessing completed successfully.
+
+Export Verification:
+Shape: (332936, 18)
+Unique vehicles: 785
+Missing values: 0
+Duplicate observations: 0
+<class 'pandas.DataFrame'>
+RangeIndex: 332936 entries, 0 to 332935
+Data columns (total 18 columns):
+ #   Column         Non-Null Count   Dtype  
+---  ------         --------------   -----  
+ 0   Vehicle_ID     332936 non-null  int64  
+ 1   Frame_ID       332936 non-null  int64  
+ 2   Total_Frames   332936 non-null  int64  
+ 3   Global_Time    332936 non-null  int64  
+ 4   Local_X        332936 non-null  float64
+ 5   Local_Y        332936 non-null  float64
+ 6   Global_X       332936 non-null  float64
+ 7   v_length       332936 non-null  float64
+ 8   v_Width        332936 non-null  float64
+ 9   v_Class        332936 non-null  int64  
+ 10  v_Vel          332936 non-null  float64
+ 11  v_Acc          332936 non-null  float64
+ 12  Lane_ID        332936 non-null  int64  
+ 13  Preceding      332936 non-null  int64  
+ 14  Following      332936 non-null  int64  
+ 15  Space_Headway  332936 non-null  float64
+ 16  Time_Headway   332936 non-null  float64
+ 17  Global_Y       332936 non-null  float64
+dtypes: float64(10), int64(8)
+memory usage: 45.7 MB
+
+Constructing prediction targets...
+Labeled dataset shape: (309495, 20)
+Observations removed: 23441
+Missing values: 0
+
+Regression Target Summary:
+count    309495.000000
+mean         43.850934
+std          13.713960
+min           0.000000
+25%          35.640000
+50%          44.990000
+75%          54.000000
+max          95.300000
+Name: target_speed_3s, dtype: float64
+
+Classification Target Distribution:
+target_lane_change_3s
+0    297930
+1     11565
+Name: count, dtype: int64
+
+Classification Target Proportions:
+target_lane_change_3s
+0    0.962633
+1    0.037367
+Name: proportion, dtype: float64
+
+Prediction target construction completed successfully.
+
+Engineering features...
+Feature-engineered dataset shape: (309495, 37)
+Engineered features: 19
+
+Final Dataset Verification:
+Shape: (286262, 39)
+Unique vehicles: 772
+Observations removed: 46674
+Missing values: 0
+Duplicate observations: 0
+
+Final Classification Target Distribution:
+target_lane_change_3s
+0    276226
+1     10036
+Name: count, dtype: int64
+
+Final Classification Target Proportions:
+target_lane_change_3s
+0    0.964941
+1    0.035059
+Name: proportion, dtype: float64
+
+Feature engineering completed successfully.
+
+Splitting dataset into training and testing sets...
+Training observations: 230373
+Testing observations: 55889
+Training vehicles: 617
+Testing vehicles: 155
+Overlapping vehicles: 0
+
+Preparing dataset with traffic features...
+X_train shape: (230373, 38)
+X_test shape: (55889, 38)
+
+Preparing dataset without traffic features...
+X_train shape: (230373, 28)
+X_test shape: (55889, 28)
+
+Prepared Dataset Verification:
+
+With traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Without traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Training Classification Target Proportions:
+target_lane_change_3s
+0    0.965117
+1    0.034883
+Name: proportion, dtype: float64
+
+Testing Classification Target Proportions:
+target_lane_change_3s
+0    0.964215
+1    0.035785
+Name: proportion, dtype: float64
+
+Creating grouped cross-validation splits...
+
+Fold 1:
+Training observations: 184294
+Validation observations: 46079
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1925
+
+Fold 2:
+Training observations: 184295
+Validation observations: 46078
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1372
+
+Fold 3:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1802
+
+Fold 4:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 492
+Validation vehicles: 125
+Overlapping vehicles: 0
+Validation positive targets: 1561
+
+Fold 5:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1376
+
+Dataset preparation completed successfully.
+
+Running regression experiments...
+
+Running regression experiments: Without Traffic
+Training Linear Regression...
+Tuning Ridge Regression...
+
+Fold 1/5
+Alpha: 0.01 | MSE: 23.336477 | Time: 0.04s
+Alpha: 0.1 | MSE: 23.335229 | Time: 0.03s
+Alpha: 1.0 | MSE: 23.330059 | Time: 0.03s
+Alpha: 10.0 | MSE: 23.338675 | Time: 0.04s
+Alpha: 100.0 | MSE: 23.363789 | Time: 0.05s
+
+Fold 2/5
+Alpha: 0.01 | MSE: 24.092290 | Time: 0.03s
+Alpha: 0.1 | MSE: 24.092210 | Time: 0.03s
+Alpha: 1.0 | MSE: 24.091437 | Time: 0.03s
+Alpha: 10.0 | MSE: 24.085594 | Time: 0.03s
+Alpha: 100.0 | MSE: 24.088234 | Time: 0.04s
+
+Fold 3/5
+Alpha: 0.01 | MSE: 23.285605 | Time: 0.03s
+Alpha: 0.1 | MSE: 23.285567 | Time: 0.06s
+Alpha: 1.0 | MSE: 23.285198 | Time: 0.04s
+Alpha: 10.0 | MSE: 23.282414 | Time: 0.03s
+Alpha: 100.0 | MSE: 23.283008 | Time: 0.03s
+
+Fold 4/5
+Alpha: 0.01 | MSE: 24.689972 | Time: 0.03s
+Alpha: 0.1 | MSE: 24.690014 | Time: 0.03s
+Alpha: 1.0 | MSE: 24.690433 | Time: 0.03s
+Alpha: 10.0 | MSE: 24.694826 | Time: 0.03s
+Alpha: 100.0 | MSE: 24.734254 | Time: 0.03s
+
+Fold 5/5
+Alpha: 0.01 | MSE: 24.263426 | Time: 0.03s
+Alpha: 0.1 | MSE: 24.263417 | Time: 0.03s
+Alpha: 1.0 | MSE: 24.263335 | Time: 0.03s
+Alpha: 10.0 | MSE: 24.263266 | Time: 0.03s
+Alpha: 100.0 | MSE: 24.279138 | Time: 0.03s
+
+Total tuning time: 1.08 seconds
+Best Ridge alpha: 1.0
+Training Ridge Regression...
+Tuning Lasso Regression...
+
+Fold 1/5
+Alpha: 0.001 | MSE: 23.364765 | Time: 0.03s
+Alpha: 0.01 | MSE: 23.499514 | Time: 0.02s
+Alpha: 0.1 | MSE: 23.608858 | Time: 0.02s
+Alpha: 0.5 | MSE: 24.473255 | Time: 0.02s
+Alpha: 1.0 | MSE: 26.134760 | Time: 0.03s
+
+Fold 2/5
+Alpha: 0.001 | MSE: 24.068293 | Time: 0.03s
+Alpha: 0.01 | MSE: 24.186770 | Time: 0.02s
+Alpha: 0.1 | MSE: 24.307743 | Time: 0.02s
+Alpha: 0.5 | MSE: 25.118513 | Time: 0.03s
+Alpha: 1.0 | MSE: 26.726714 | Time: 0.03s
+
+Fold 3/5
+Alpha: 0.001 | MSE: 23.278453 | Time: 0.03s
+Alpha: 0.01 | MSE: 23.357772 | Time: 0.03s
+Alpha: 0.1 | MSE: 23.663600 | Time: 0.03s
+Alpha: 0.5 | MSE: 24.622596 | Time: 0.02s
+Alpha: 1.0 | MSE: 26.041079 | Time: 0.03s
+
+Fold 4/5
+Alpha: 0.001 | MSE: 24.719557 | Time: 0.03s
+Alpha: 0.01 | MSE: 24.885562 | Time: 0.02s
+Alpha: 0.1 | MSE: 25.143270 | Time: 0.03s
+Alpha: 0.5 | MSE: 26.510579 | Time: 0.03s
+Alpha: 1.0 | MSE: 28.975674 | Time: 0.03s
+
+Fold 5/5
+Alpha: 0.001 | MSE: 24.270432 | Time: 0.03s
+Alpha: 0.01 | MSE: 24.392628 | Time: 0.03s
+Alpha: 0.1 | MSE: 24.521406 | Time: 0.03s
+Alpha: 0.5 | MSE: 25.520506 | Time: 0.03s
+Alpha: 1.0 | MSE: 27.466788 | Time: 0.03s
+
+Total tuning time: 0.90 seconds
+Best Lasso alpha: 0.001
+Training Lasso Regression...
+
+Running regression experiments: With Traffic
+Training Linear Regression...
+Tuning Ridge Regression...
+
+Fold 1/5
+Alpha: 0.01 | MSE: 19.611258 | Time: 0.05s
+Alpha: 0.1 | MSE: 19.611299 | Time: 0.04s
+Alpha: 1.0 | MSE: 19.613068 | Time: 0.04s
+Alpha: 10.0 | MSE: 19.625935 | Time: 0.04s
+Alpha: 100.0 | MSE: 19.651483 | Time: 0.02s
+
+Fold 2/5
+Alpha: 0.01 | MSE: 17.380739 | Time: 0.04s
+Alpha: 0.1 | MSE: 17.380652 | Time: 0.03s
+Alpha: 1.0 | MSE: 17.379807 | Time: 0.03s
+Alpha: 10.0 | MSE: 17.373124 | Time: 0.04s
+Alpha: 100.0 | MSE: 17.356659 | Time: 0.03s
+
+Fold 3/5
+Alpha: 0.01 | MSE: 17.658643 | Time: 0.03s
+Alpha: 0.1 | MSE: 17.658660 | Time: 0.02s
+Alpha: 1.0 | MSE: 17.658822 | Time: 0.05s
+Alpha: 10.0 | MSE: 17.660359 | Time: 0.03s
+Alpha: 100.0 | MSE: 17.670892 | Time: 0.02s
+
+Fold 4/5
+Alpha: 0.01 | MSE: 18.794214 | Time: 0.02s
+Alpha: 0.1 | MSE: 18.794194 | Time: 0.02s
+Alpha: 1.0 | MSE: 18.794002 | Time: 0.02s
+Alpha: 10.0 | MSE: 18.792713 | Time: 0.02s
+Alpha: 100.0 | MSE: 18.795783 | Time: 0.02s
+
+Fold 5/5
+Alpha: 0.01 | MSE: 17.398142 | Time: 0.02s
+Alpha: 0.1 | MSE: 17.398119 | Time: 0.02s
+Alpha: 1.0 | MSE: 17.397893 | Time: 0.02s
+Alpha: 10.0 | MSE: 17.395964 | Time: 0.02s
+Alpha: 100.0 | MSE: 17.389448 | Time: 0.03s
+
+Total tuning time: 1.25 seconds
+Best Ridge alpha: 0.1
+Training Ridge Regression...
+Tuning Lasso Regression...
+
+Fold 1/5
+Alpha: 0.001 | MSE: 19.658962 | Time: 0.02s
+Alpha: 0.01 | MSE: 19.763204 | Time: 0.02s
+Alpha: 0.1 | MSE: 20.020300 | Time: 0.02s
+Alpha: 0.5 | MSE: 20.829812 | Time: 0.03s
+Alpha: 1.0 | MSE: 22.212501 | Time: 0.02s
+
+Fold 2/5
+Alpha: 0.001 | MSE: 17.348096 | Time: 0.03s
+Alpha: 0.01 | MSE: 17.340282 | Time: 0.02s
+Alpha: 0.1 | MSE: 17.392359 | Time: 0.02s
+Alpha: 0.5 | MSE: 18.623650 | Time: 0.02s
+Alpha: 1.0 | MSE: 21.085230 | Time: 0.02s
+
+Fold 3/5
+Alpha: 0.001 | MSE: 17.696771 | Time: 0.02s
+Alpha: 0.01 | MSE: 17.826330 | Time: 0.02s
+Alpha: 0.1 | MSE: 18.122817 | Time: 0.02s
+Alpha: 0.5 | MSE: 19.205525 | Time: 0.02s
+Alpha: 1.0 | MSE: 21.078490 | Time: 0.02s
+
+Fold 4/5
+Alpha: 0.001 | MSE: 18.798284 | Time: 0.02s
+Alpha: 0.01 | MSE: 18.858703 | Time: 0.02s
+Alpha: 0.1 | MSE: 19.016617 | Time: 0.02s
+Alpha: 0.5 | MSE: 20.425505 | Time: 0.02s
+Alpha: 1.0 | MSE: 23.308853 | Time: 0.02s
+
+Fold 5/5
+Alpha: 0.001 | MSE: 17.399740 | Time: 0.02s
+Alpha: 0.01 | MSE: 17.445084 | Time: 0.02s
+Alpha: 0.1 | MSE: 17.585907 | Time: 0.02s
+Alpha: 0.5 | MSE: 19.081381 | Time: 0.02s
+Alpha: 1.0 | MSE: 22.037203 | Time: 0.02s
+
+Total tuning time: 0.95 seconds
+Best Lasso alpha: 0.001
+Training Lasso Regression...
+
+Regression Experiment Results:
+                 Model Traffic Features  Alpha       MSE       R2
+Current-Speed Baseline              N/A    NaN 30.771148 0.820243
+     Linear Regression  Without Traffic    NaN 23.645602 0.861868
+      Ridge Regression  Without Traffic  1.000 23.645313 0.861870
+      Lasso Regression  Without Traffic  0.001 23.650631 0.861839
+     Linear Regression     With Traffic    NaN 18.544340 0.891669
+      Ridge Regression     With Traffic  0.100 18.544364 0.891669
+      Lasso Regression     With Traffic  0.001 18.562481 0.891563
+
+Regression Hyperparameter Tuning Results:
+
+ridge_Without Traffic:
+Alpha: 0.01, Mean Validation MSE: 23.933554
+Alpha: 0.1, Mean Validation MSE: 23.933287
+Alpha: 1.0, Mean Validation MSE: 23.932093
+Alpha: 10.0, Mean Validation MSE: 23.932955
+Alpha: 100.0, Mean Validation MSE: 23.949685
+
+lasso_Without Traffic:
+Alpha: 0.001, Mean Validation MSE: 23.940300
+Alpha: 0.01, Mean Validation MSE: 24.064449
+Alpha: 0.1, Mean Validation MSE: 24.248976
+Alpha: 0.5, Mean Validation MSE: 25.249090
+Alpha: 1.0, Mean Validation MSE: 27.069003
+
+ridge_With Traffic:
+Alpha: 0.01, Mean Validation MSE: 18.168599
+Alpha: 0.1, Mean Validation MSE: 18.168585
+Alpha: 1.0, Mean Validation MSE: 18.168718
+Alpha: 10.0, Mean Validation MSE: 18.169619
+Alpha: 100.0, Mean Validation MSE: 18.172853
+
+lasso_With Traffic:
+Alpha: 0.001, Mean Validation MSE: 18.180371
+Alpha: 0.01, Mean Validation MSE: 18.246721
+Alpha: 0.1, Mean Validation MSE: 18.427600
+Alpha: 0.5, Mean Validation MSE: 19.633175
+Alpha: 1.0, Mean Validation MSE: 21.944456
+
+Regression Experiment Verification:
+Completed experiments: 7
+Trained regression models: 6
+Prediction sets: 7
+Hyperparameter tuning experiments: 4
+baseline: 55889 predictions
+linear_Without Traffic: 55889 predictions
+ridge_Without Traffic: 55889 predictions
+lasso_Without Traffic: 55889 predictions
+linear_With Traffic: 55889 predictions
+ridge_With Traffic: 55889 predictions
+lasso_With Traffic: 55889 predictions
+
+Regression experiments completed successfully.
+
+Generating regression visualizations...
+Regression visualizations generated successfully.
+
+Exporting regression results...
+
+Regression results exported successfully.

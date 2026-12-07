@@ -1,0 +1,21 @@
+Experiment,Alpha,Mean Validation MSE
+ridge_Without Traffic,0.01,23.933554047233407
+ridge_Without Traffic,0.1,23.93328734917577
+ridge_Without Traffic,1.0,23.93209264860803
+ridge_Without Traffic,10.0,23.932955064650802
+ridge_Without Traffic,100.0,23.949684785316144
+lasso_Without Traffic,0.001,23.94030009396562
+lasso_Without Traffic,0.01,24.064449192667098
+lasso_Without Traffic,0.1,24.248975518852973
+lasso_Without Traffic,0.5,25.24908990263981
+lasso_Without Traffic,1.0,27.06900279860435
+ridge_With Traffic,0.01,18.16859929079369
+ridge_With Traffic,0.1,18.168584697471147
+ridge_With Traffic,1.0,18.16871824000637
+ridge_With Traffic,10.0,18.169618991958036
+ridge_With Traffic,100.0,18.17285281041844
+lasso_With Traffic,0.001,18.18037066016027
+lasso_With Traffic,0.01,18.24672073797158
+lasso_With Traffic,0.1,18.42759988215922
+lasso_With Traffic,0.5,19.633174521729877
+lasso_With Traffic,1.0,21.944455629514387
