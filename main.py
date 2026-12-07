@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 
 from src.data_loader import load_data
 from src.preprocessing import preprocess_data
@@ -9,6 +10,8 @@ from src.dataset_preparation import (
     prepare_dataset,
     create_cross_validation_splits
 )
+from src.regression_models import run_regression_experiments
+from src.regression_visualizations import generate_regression_visualizations
 
 def main():
     project_root = Path(__file__).resolve().parent
@@ -16,6 +19,8 @@ def main():
     raw_data_path = project_root / "data" / "raw" / "ngsim_us101.csv"
     processed_data_path = (project_root / "data" / "processed" / "ngsim_us101_cleaned.csv")
     labeled_data_path = project_root / "data" / "processed" / "ngsim_us101_labeled.csv"
+    visualizations_dir = project_root / "visualizations"
+    results_dir = project_root / "results"
 
     # Load raw dataset
     print("Loading raw dataset...")
@@ -215,6 +220,85 @@ def main():
         assert len(overlap) == 0
 
     print("\nDataset preparation completed successfully.")
+
+    # Run regression experiments
+    print("\nRunning regression experiments...")
+
+    regression_results, regression_models, regression_predictions, regression_tuning_results = (
+        run_regression_experiments(train_df, test_df)
+    )
+
+    # Display regression results
+    print("\nRegression Experiment Results:")
+    print(regression_results.to_string(index=False))
+
+    # Display hyperparameter tuning results
+    print("\nRegression Hyperparameter Tuning Results:")
+
+    for experiment, scores in regression_tuning_results.items():
+        print(f"\n{experiment}:")
+
+        for alpha, mse in scores.items():
+            print(f"Alpha: {alpha}, Mean Validation MSE: {mse:.6f}")
+
+    # Verify regression results
+    print("\nRegression Experiment Verification:")
+
+    print("Completed experiments:", len(regression_results))
+    print("Trained regression models:", len(regression_models))
+    print("Prediction sets:", len(regression_predictions))
+    print("Hyperparameter tuning experiments:",
+          len(regression_tuning_results))
+
+    assert len(regression_results) == 7
+    assert len(regression_models) == 6
+    assert len(regression_predictions) == 7
+    assert len(regression_tuning_results) == 4
+
+    # Verify prediction dimensions
+    for name, predictions in regression_predictions.items():
+        assert len(predictions) == len(test_df)
+
+        print(f"{name}: {len(predictions)} predictions")
+
+    print("\nRegression experiments completed successfully.")    
+    
+    # Generate regression visualizations
+    print("\nGenerating regression visualizations...")
+
+    generate_regression_visualizations(regression_results, regression_predictions, regression_tuning_results, test_df, visualizations_dir)
+
+    # Export regression experiment results
+    print("\nExporting regression results...")
+
+    results_dir.mkdir(parents=True, exist_ok=True)
+
+    regression_results.to_csv(results_dir / "regression_results.csv", index=False)
+
+    # Export regression hyperparameter tuning results
+    tuning_records = []
+
+    for experiment, scores in regression_tuning_results.items():
+        for alpha, mse in scores.items():
+            tuning_records.append({
+                "Experiment": experiment,
+                "Alpha": alpha,
+                "Mean Validation MSE": mse
+            })
+
+    regression_tuning_df = pd.DataFrame(tuning_records)
+
+    regression_tuning_df.to_csv(results_dir / "regression_tuning_results.csv", index=False)
+
+    # Export regression predictions
+    regression_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_speed_3s"]].copy()
+
+    for name, predictions in regression_predictions.items():
+        regression_predictions_df[name] = predictions
+
+    regression_predictions_df.to_csv(results_dir / "regression_predictions.csv", index=False)
+
+    print("\nRegression results exported successfully.")
 
 if __name__ == "__main__":
     main()
