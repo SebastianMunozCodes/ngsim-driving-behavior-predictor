@@ -1,0 +1,498 @@
+Loading raw dataset...
+Raw dataset shape: (332936, 25)
+
+Preprocessing dataset...
+All data validation checks passed.
+Processed dataset shape: (332936, 18)
+
+Data preprocessing completed successfully.
+
+Export Verification:
+Shape: (332936, 18)
+Unique vehicles: 785
+Missing values: 0
+Duplicate observations: 0
+<class 'pandas.DataFrame'>
+RangeIndex: 332936 entries, 0 to 332935
+Data columns (total 18 columns):
+ #   Column         Non-Null Count   Dtype  
+---  ------         --------------   -----  
+ 0   Vehicle_ID     332936 non-null  int64  
+ 1   Frame_ID       332936 non-null  int64  
+ 2   Total_Frames   332936 non-null  int64  
+ 3   Global_Time    332936 non-null  int64  
+ 4   Local_X        332936 non-null  float64
+ 5   Local_Y        332936 non-null  float64
+ 6   Global_X       332936 non-null  float64
+ 7   v_length       332936 non-null  float64
+ 8   v_Width        332936 non-null  float64
+ 9   v_Class        332936 non-null  int64  
+ 10  v_Vel          332936 non-null  float64
+ 11  v_Acc          332936 non-null  float64
+ 12  Lane_ID        332936 non-null  int64  
+ 13  Preceding      332936 non-null  int64  
+ 14  Following      332936 non-null  int64  
+ 15  Space_Headway  332936 non-null  float64
+ 16  Time_Headway   332936 non-null  float64
+ 17  Global_Y       332936 non-null  float64
+dtypes: float64(10), int64(8)
+memory usage: 45.7 MB
+
+Constructing prediction targets...
+Labeled dataset shape: (309495, 20)
+Observations removed: 23441
+Missing values: 0
+
+Regression Target Summary:
+count    309495.000000
+mean         43.850934
+std          13.713960
+min           0.000000
+25%          35.640000
+50%          44.990000
+75%          54.000000
+max          95.300000
+Name: target_speed_3s, dtype: float64
+
+Classification Target Distribution:
+target_lane_change_3s
+0    297930
+1     11565
+Name: count, dtype: int64
+
+Classification Target Proportions:
+target_lane_change_3s
+0    0.962633
+1    0.037367
+Name: proportion, dtype: float64
+
+Prediction target construction completed successfully.
+
+Engineering features...
+Feature-engineered dataset shape: (309495, 37)
+Engineered features: 19
+
+Final Dataset Verification:
+Shape: (286262, 39)
+Unique vehicles: 772
+Observations removed: 46674
+Missing values: 0
+Duplicate observations: 0
+
+Final Classification Target Distribution:
+target_lane_change_3s
+0    276226
+1     10036
+Name: count, dtype: int64
+
+Final Classification Target Proportions:
+target_lane_change_3s
+0    0.964941
+1    0.035059
+Name: proportion, dtype: float64
+
+Feature engineering completed successfully.
+
+Splitting dataset into training and testing sets...
+Training observations: 230373
+Testing observations: 55889
+Training vehicles: 617
+Testing vehicles: 155
+Overlapping vehicles: 0
+
+Preparing dataset with traffic features...
+X_train shape: (230373, 38)
+X_test shape: (55889, 38)
+
+Preparing dataset without traffic features...
+X_train shape: (230373, 28)
+X_test shape: (55889, 28)
+
+Prepared Dataset Verification:
+
+With traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Without traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Training Classification Target Proportions:
+target_lane_change_3s
+0    0.965117
+1    0.034883
+Name: proportion, dtype: float64
+
+Testing Classification Target Proportions:
+target_lane_change_3s
+0    0.964215
+1    0.035785
+Name: proportion, dtype: float64
+
+Creating grouped cross-validation splits...
+
+Fold 1:
+Training observations: 184294
+Validation observations: 46079
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1925
+
+Fold 2:
+Training observations: 184295
+Validation observations: 46078
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1372
+
+Fold 3:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1802
+
+Fold 4:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 492
+Validation vehicles: 125
+Overlapping vehicles: 0
+Validation positive targets: 1561
+
+Fold 5:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1376
+
+Dataset preparation completed successfully.
+
+================================================================================
+UNSUPERVISED LEARNING EXPERIMENTS
+================================================================================
+
+Preparing clustering data...
+Clustering training shape: (230373, 8)
+Clustering testing shape: (55889, 8)
+
+Tuning K-Means...
+K: 2 | Inertia: 1459393.0071 | Average Loss: 6.334913 | Silhouette: 0.241520 | Time: 0.78s
+K: 3 | Inertia: 1300666.3451 | Average Loss: 5.645915 | Silhouette: 0.170746 | Time: 0.81s
+K: 4 | Inertia: 1055493.3060 | Average Loss: 4.581671 | Silhouette: 0.192573 | Time: 0.96s
+K: 5 | Inertia: 951789.6377 | Average Loss: 4.131516 | Silhouette: 0.176430 | Time: 1.16s
+K: 6 | Inertia: 875894.0498 | Average Loss: 3.802069 | Silhouette: 0.184070 | Time: 1.33s
+K: 7 | Inertia: 803743.3593 | Average Loss: 3.488878 | Silhouette: 0.187928 | Time: 1.90s
+K: 8 | Inertia: 749716.0500 | Average Loss: 3.254357 | Silhouette: 0.192790 | Time: 1.58s
+K: 9 | Inertia: 706434.0114 | Average Loss: 3.066479 | Silhouette: 0.184129 | Time: 2.58s
+K: 10 | Inertia: 669892.3935 | Average Loss: 2.907860 | Silhouette: 0.175881 | Time: 2.22s
+
+Best K: 2
+Total tuning time: 13.33 seconds
+
+Assigning K-Means clusters...
+
+Sampling data for hierarchical clustering...
+Hierarchical sample shape: (5000, 8)
+
+Training hierarchical clustering...
+Hierarchical clustering completed in 0.36 seconds.
+
+Evaluating hierarchical clustering...
+K: 2 | Silhouette: 0.173452 | Time: 0.44s
+K: 3 | Silhouette: 0.170650 | Time: 0.47s
+K: 4 | Silhouette: 0.154462 | Time: 0.37s
+K: 5 | Silhouette: 0.135535 | Time: 0.39s
+K: 6 | Silhouette: 0.151190 | Time: 0.47s
+K: 7 | Silhouette: 0.139080 | Time: 0.35s
+K: 8 | Silhouette: 0.147714 | Time: 0.34s
+K: 9 | Silhouette: 0.127727 | Time: 0.43s
+K: 10 | Silhouette: 0.113126 | Time: 0.33s
+
+Best Hierarchical K: 2
+Total hierarchical evaluation time: 3.59 seconds
+
+Comparing K-Means and hierarchical clustering...
+K: 2 | K-Means: 0.240013 | Hierarchical: 0.173452 | Time: 0.25s
+K: 3 | K-Means: 0.233025 | Hierarchical: 0.170650 | Time: 0.28s
+K: 4 | K-Means: 0.192906 | Hierarchical: 0.154462 | Time: 0.38s
+K: 5 | K-Means: 0.182400 | Hierarchical: 0.135535 | Time: 0.28s
+K: 6 | K-Means: 0.182760 | Hierarchical: 0.151190 | Time: 0.28s
+K: 7 | K-Means: 0.191265 | Hierarchical: 0.139080 | Time: 0.34s
+K: 8 | K-Means: 0.193514 | Hierarchical: 0.147714 | Time: 0.34s
+K: 9 | K-Means: 0.184532 | Hierarchical: 0.127727 | Time: 0.38s
+K: 10 | K-Means: 0.176932 | Hierarchical: 0.113126 | Time: 0.37s
+
+Total comparison time: 2.92 seconds
+
+Running cluster-enhanced classification...
+
+Cluster-Enhanced Fold 1/5
+K: 2 | Inertia: 1165451.5159 | Average Loss: 6.323871 | Silhouette: 0.246259 | Time: 0.56s
+K: 3 | Inertia: 969789.8537 | Average Loss: 5.262189 | Silhouette: 0.238543 | Time: 0.73s
+K: 4 | Inertia: 843695.6839 | Average Loss: 4.577988 | Silhouette: 0.190124 | Time: 1.04s
+K: 5 | Inertia: 757914.6972 | Average Loss: 4.112531 | Silhouette: 0.174080 | Time: 1.17s
+K: 6 | Inertia: 697604.4779 | Average Loss: 3.785280 | Silhouette: 0.179219 | Time: 1.39s
+K: 7 | Inertia: 641000.9689 | Average Loss: 3.478143 | Silhouette: 0.186552 | Time: 1.43s
+K: 8 | Inertia: 597665.8605 | Average Loss: 3.243002 | Silhouette: 0.186383 | Time: 1.76s
+K: 9 | Inertia: 563048.9824 | Average Loss: 3.055167 | Silhouette: 0.175716 | Time: 2.25s
+K: 10 | Inertia: 534730.0749 | Average Loss: 2.901506 | Silhouette: 0.166200 | Time: 1.86s
+
+Best K: 2
+Total tuning time: 12.20 seconds
+
+Tuning Logistic Regression...
+C: 0.01 | F1: 0.185371 | Time: 1.15s
+C: 0.1 | F1: 0.188203 | Time: 0.56s
+C: 1.0 | F1: 0.188191 | Time: 0.98s
+C: 10.0 | F1: 0.188554 | Time: 0.85s
+C: 100.0 | F1: 0.188246 | Time: 0.81s
+
+Tuning Decision Tree...
+Depth: 3 | F1: 0.202247 | Time: 0.80s
+Depth: 5 | F1: 0.307290 | Time: 1.27s
+Depth: 10 | F1: 0.283130 | Time: 2.30s
+Depth: 15 | F1: 0.316909 | Time: 3.11s
+Depth: 20 | F1: 0.383933 | Time: 3.57s
+
+Cluster-Enhanced Fold 2/5
+K: 2 | Inertia: 1167163.8593 | Average Loss: 6.333128 | Silhouette: 0.241139 | Time: 0.59s
+K: 3 | Inertia: 971125.9854 | Average Loss: 5.269410 | Silhouette: 0.231506 | Time: 0.87s
+K: 4 | Inertia: 844509.2620 | Average Loss: 4.582378 | Silhouette: 0.190963 | Time: 0.86s
+K: 5 | Inertia: 762625.6866 | Average Loss: 4.138070 | Silhouette: 0.175411 | Time: 0.96s
+K: 6 | Inertia: 701634.2956 | Average Loss: 3.807126 | Silhouette: 0.182370 | Time: 1.16s
+K: 7 | Inertia: 643220.5114 | Average Loss: 3.490168 | Silhouette: 0.186736 | Time: 1.94s
+K: 8 | Inertia: 600494.6086 | Average Loss: 3.258334 | Silhouette: 0.187590 | Time: 1.27s
+K: 9 | Inertia: 565961.4513 | Average Loss: 3.070954 | Silhouette: 0.181559 | Time: 1.68s
+K: 10 | Inertia: 536523.3020 | Average Loss: 2.911220 | Silhouette: 0.173048 | Time: 1.55s
+
+Best K: 2
+Total tuning time: 10.88 seconds
+
+Tuning Logistic Regression...
+C: 0.01 | F1: 0.159477 | Time: 0.49s
+C: 0.1 | F1: 0.160317 | Time: 0.46s
+C: 1.0 | F1: 0.159750 | Time: 1.15s
+C: 10.0 | F1: 0.160426 | Time: 0.96s
+C: 100.0 | F1: 0.159719 | Time: 0.91s
+
+Tuning Decision Tree...
+Depth: 3 | F1: 0.164254 | Time: 0.77s
+Depth: 5 | F1: 0.253004 | Time: 1.23s
+Depth: 10 | F1: 0.257503 | Time: 2.51s
+Depth: 15 | F1: 0.299423 | Time: 2.95s
+Depth: 20 | F1: 0.346577 | Time: 3.02s
+
+Cluster-Enhanced Fold 3/5
+K: 2 | Inertia: 1164059.7579 | Average Loss: 6.316079 | Silhouette: 0.233971 | Time: 0.54s
+K: 3 | Inertia: 966516.8809 | Average Loss: 5.244230 | Silhouette: 0.228946 | Time: 0.56s
+K: 4 | Inertia: 839910.7967 | Average Loss: 4.557277 | Silhouette: 0.192765 | Time: 0.69s
+K: 5 | Inertia: 757268.2947 | Average Loss: 4.108867 | Silhouette: 0.179210 | Time: 0.76s
+K: 6 | Inertia: 698286.6518 | Average Loss: 3.788838 | Silhouette: 0.180704 | Time: 0.93s
+K: 7 | Inertia: 641611.8342 | Average Loss: 3.481326 | Silhouette: 0.188641 | Time: 1.13s
+K: 8 | Inertia: 598231.7779 | Average Loss: 3.245950 | Silhouette: 0.187452 | Time: 1.45s
+K: 9 | Inertia: 564565.1466 | Average Loss: 3.063278 | Silhouette: 0.185287 | Time: 1.76s
+K: 10 | Inertia: 534501.9408 | Average Loss: 2.900158 | Silhouette: 0.171609 | Time: 1.43s
+
+Best K: 2
+Total tuning time: 9.23 seconds
+
+Tuning Logistic Regression...
+C: 0.01 | F1: 0.167370 | Time: 0.84s
+C: 0.1 | F1: 0.170820 | Time: 0.72s
+C: 1.0 | F1: 0.172053 | Time: 0.70s
+C: 10.0 | F1: 0.172346 | Time: 0.71s
+C: 100.0 | F1: 0.172251 | Time: 0.88s
+
+Tuning Decision Tree...
+Depth: 3 | F1: 0.173483 | Time: 0.82s
+Depth: 5 | F1: 0.196643 | Time: 1.22s
+Depth: 10 | F1: 0.292016 | Time: 2.23s
+Depth: 15 | F1: 0.345575 | Time: 2.85s
+Depth: 20 | F1: 0.358156 | Time: 3.06s
+
+Cluster-Enhanced Fold 4/5
+K: 2 | Inertia: 1170775.3687 | Average Loss: 6.352518 | Silhouette: 0.226004 | Time: 0.51s
+K: 3 | Inertia: 973028.2384 | Average Loss: 5.279560 | Silhouette: 0.219900 | Time: 0.56s
+K: 4 | Inertia: 846951.2511 | Average Loss: 4.595478 | Silhouette: 0.185061 | Time: 0.78s
+K: 5 | Inertia: 765475.6317 | Average Loss: 4.153399 | Silhouette: 0.168355 | Time: 0.91s
+K: 6 | Inertia: 704749.0663 | Average Loss: 3.823903 | Silhouette: 0.171588 | Time: 1.58s
+K: 7 | Inertia: 643841.7118 | Average Loss: 3.493425 | Silhouette: 0.181422 | Time: 1.21s
+K: 8 | Inertia: 600954.6755 | Average Loss: 3.260724 | Silhouette: 0.184844 | Time: 1.08s
+K: 9 | Inertia: 566709.0505 | Average Loss: 3.074910 | Silhouette: 0.178372 | Time: 1.66s
+K: 10 | Inertia: 535957.6458 | Average Loss: 2.908056 | Silhouette: 0.173228 | Time: 1.62s
+
+Best K: 2
+Total tuning time: 9.89 seconds
+
+Tuning Logistic Regression...
+C: 0.01 | F1: 0.171780 | Time: 0.41s
+C: 0.1 | F1: 0.180609 | Time: 0.68s
+C: 1.0 | F1: 0.182743 | Time: 0.96s
+C: 10.0 | F1: 0.181899 | Time: 0.62s
+C: 100.0 | F1: 0.182884 | Time: 0.80s
+
+Tuning Decision Tree...
+Depth: 3 | F1: 0.321073 | Time: 0.74s
+Depth: 5 | F1: 0.348002 | Time: 1.21s
+Depth: 10 | F1: 0.288552 | Time: 2.46s
+Depth: 15 | F1: 0.316002 | Time: 3.40s
+Depth: 20 | F1: 0.384996 | Time: 3.18s
+
+Cluster-Enhanced Fold 5/5
+K: 2 | Inertia: 1169831.1012 | Average Loss: 6.347394 | Silhouette: 0.235433 | Time: 0.49s
+K: 3 | Inertia: 972985.1636 | Average Loss: 5.279327 | Silhouette: 0.227787 | Time: 0.54s
+K: 4 | Inertia: 846465.2500 | Average Loss: 4.592841 | Silhouette: 0.188882 | Time: 0.82s
+K: 5 | Inertia: 763268.0743 | Average Loss: 4.141421 | Silhouette: 0.170193 | Time: 1.81s
+K: 6 | Inertia: 702271.3353 | Average Loss: 3.810459 | Silhouette: 0.179315 | Time: 1.92s
+K: 7 | Inertia: 645076.8814 | Average Loss: 3.500127 | Silhouette: 0.182516 | Time: 1.63s
+K: 8 | Inertia: 601238.0055 | Average Loss: 3.262261 | Silhouette: 0.183489 | Time: 1.59s
+K: 9 | Inertia: 565786.8436 | Average Loss: 3.069907 | Silhouette: 0.181739 | Time: 1.64s
+K: 10 | Inertia: 536733.1138 | Average Loss: 2.912264 | Silhouette: 0.170018 | Time: 1.79s
+
+Best K: 2
+Total tuning time: 12.23 seconds
+
+Tuning Logistic Regression...
+C: 0.01 | F1: 0.174322 | Time: 0.67s
+C: 0.1 | F1: 0.174939 | Time: 0.82s
+C: 1.0 | F1: 0.176106 | Time: 0.80s
+C: 10.0 | F1: 0.175899 | Time: 0.73s
+C: 100.0 | F1: 0.176175 | Time: 1.72s
+
+Tuning Decision Tree...
+Depth: 3 | F1: 0.135058 | Time: 0.96s
+Depth: 5 | F1: 0.254696 | Time: 1.38s
+Depth: 10 | F1: 0.251419 | Time: 2.38s
+Depth: 15 | F1: 0.283212 | Time: 3.08s
+Depth: 20 | F1: 0.327001 | Time: 3.39s
+
+Best Logistic Regression C: 100.0
+Best Decision Tree Depth: 20
+Selected Cluster Counts: [2, 2, 2, 2, 2]
+Total cluster-enhanced tuning time: 130.00 seconds
+
+Cluster-Enhanced Dataset:
+X_train shape: (230373, 40)
+X_test shape: (55889, 40)
+
+Training Cluster-Enhanced Logistic Regression...
+
+Training Cluster-Enhanced Decision Tree...
+
+Total clustering experiment time: 156.90 seconds
+
+K-Means Tuning Results:
+ K      Inertia  Average Loss  Silhouette Score  Training Time
+ 2 1.459393e+06      6.334913          0.241520       0.775948
+ 3 1.300666e+06      5.645915          0.170746       0.807808
+ 4 1.055493e+06      4.581671          0.192573       0.958306
+ 5 9.517896e+05      4.131516          0.176430       1.164652
+ 6 8.758940e+05      3.802069          0.184070       1.332800
+ 7 8.037434e+05      3.488878          0.187928       1.895306
+ 8 7.497160e+05      3.254357          0.192790       1.581542
+ 9 7.064340e+05      3.066479          0.184129       2.584943
+10 6.698924e+05      2.907860          0.175881       2.219555
+
+Optimal K-Means Cluster Count:
+2
+
+K-Means Training Cluster Profiles:
+ Cluster     v_Vel     v_Acc  speed_change_3s  mean_speed_3s  mean_acceleration_3s  lateral_displacement_3s  Space_Headway  Time_Headway  Observations  Proportion  Lane Change Rate
+       0 48.489916  1.174281         4.004386      46.472574              1.211461                 0.071974     100.964651      2.127524        153976    0.668377          0.041922
+       1 29.974380 -0.718544        -3.031632      31.409750             -0.904378                 0.089099      61.109480    215.207387         76397    0.331623          0.020695
+
+K-Means Testing Cluster Profiles:
+ Cluster     v_Vel     v_Acc  speed_change_3s  mean_speed_3s  mean_acceleration_3s  lateral_displacement_3s  Space_Headway  Time_Headway  Observations  Proportion  Lane Change Rate
+       0 49.240478  1.149207         3.916895      47.265481              1.177027                 0.136478     102.804596      2.122915         38852    0.695164          0.045918
+       1 31.716052 -0.708754        -3.004191      33.123819             -0.889891                 0.157129      63.003074    167.861814         17037    0.304836          0.012678
+
+K-Means Cluster Centroids:
+ Cluster     v_Vel     v_Acc  speed_change_3s  mean_speed_3s  mean_acceleration_3s  lateral_displacement_3s  Space_Headway  Time_Headway
+       0 48.473719  1.172900         3.998659      46.458940              1.209745                 0.072124     100.917284      2.127240
+       1 29.942503 -0.722359        -3.044614      31.384742             -0.908294                 0.088855      61.066192    215.952458
+
+K-Means Testing Metrics:
+Inertia: 322695.128267
+Average Loss: 5.773858
+Silhouette Score: 0.233434
+
+Hierarchical Clustering Tuning Results:
+ K  Silhouette Score  Evaluation Time
+ 2          0.173452         0.435847
+ 3          0.170650         0.470452
+ 4          0.154462         0.373233
+ 5          0.135535         0.391567
+ 6          0.151190         0.467105
+ 7          0.139080         0.350201
+ 8          0.147714         0.337414
+ 9          0.127727         0.429987
+10          0.113126         0.330192
+
+Optimal Hierarchical Cluster Count:
+2
+
+Hierarchical Cluster Profiles:
+ Cluster     v_Vel     v_Acc  speed_change_3s  mean_speed_3s  mean_acceleration_3s  lateral_displacement_3s  Space_Headway  Time_Headway  Observations  Proportion  Lane Change Rate
+       0 47.676166  1.002455         3.976401      45.697892              1.210005                -0.126804     100.443499      2.200472          3198      0.6396          0.042214
+       1 32.613679 -0.175477        -2.599118      33.842642             -0.773586                 0.354317      64.321831    218.835594          1802      0.3604          0.014983
+
+Clustering Algorithm Comparison:
+ K  K-Means Silhouette  Hierarchical Silhouette  K-Means Inertia  K-Means Average Loss  K-Means Execution Time
+ 2            0.240013                 0.173452     31446.316109              6.289263                0.253693
+ 3            0.233025                 0.170650     25578.437949              5.115688                0.283959
+ 4            0.192906                 0.154462     22169.587764              4.433918                0.379646
+ 5            0.182400                 0.135535     19886.112605              3.977223                0.283280
+ 6            0.182760                 0.151190     18375.323033              3.675065                0.281095
+ 7            0.191265                 0.139080     16930.339220              3.386068                0.340108
+ 8            0.193514                 0.147714     15690.358027              3.138072                0.342412
+ 9            0.184532                 0.127727     14804.783677              2.960957                0.383048
+10            0.176932                 0.113126     13989.691727              2.797938                0.373199
+
+Cluster-Enhanced Classification Results:
+              Model Traffic Features Cluster Features Hyperparameter  Value  K  Accuracy  Precision  Recall       F1
+Logistic Regression     With Traffic    With Clusters              C  100.0  2  0.766985   0.101914  0.7055 0.178100
+      Decision Tree     With Traffic    With Clusters      max_depth   20.0  2  0.950742   0.359147  0.4800 0.410871
+
+Cluster-Enhanced Classification Hyperparameter Tuning:
+
+logistic_With Clusters
+Parameter: 0.01 | Mean Validation F1: 0.171664
+Parameter: 0.1 | Mean Validation F1: 0.174978
+Parameter: 1.0 | Mean Validation F1: 0.175769
+Parameter: 10.0 | Mean Validation F1: 0.175825
+Parameter: 100.0 | Mean Validation F1: 0.175855
+
+tree_With Clusters
+Parameter: 3 | Mean Validation F1: 0.199223
+Parameter: 5 | Mean Validation F1: 0.271927
+Parameter: 10 | Mean Validation F1: 0.274524
+Parameter: 15 | Mean Validation F1: 0.312224
+Parameter: 20 | Mean Validation F1: 0.360132
+
+Selected Cluster Counts Across Cross-Validation Folds:
+[2, 2, 2, 2, 2]
+
+Total Clustering Execution Time: 156.90 seconds
+
+Generating clustering visualizations...
+
+Exporting clustering results...
+
+Clustering results exported successfully.

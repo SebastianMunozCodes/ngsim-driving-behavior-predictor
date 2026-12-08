@@ -1,0 +1,11 @@
+Experiment,Hyperparameter,Value,Mean Validation F1
+logistic_With Clusters,C,0.01,0.1716642789227471
+logistic_With Clusters,C,0.1,0.17497768100642244
+logistic_With Clusters,C,1.0,0.17576872574993557
+logistic_With Clusters,C,10.0,0.17582494532033235
+logistic_With Clusters,C,100.0,0.1758547299552607
+tree_With Clusters,max_depth,3.0,0.19922314499240054
+tree_With Clusters,max_depth,5.0,0.27192693140317703
+tree_With Clusters,max_depth,10.0,0.2745240220333368
+tree_With Clusters,max_depth,15.0,0.31222414146068
+tree_With Clusters,max_depth,20.0,0.3601324991635667

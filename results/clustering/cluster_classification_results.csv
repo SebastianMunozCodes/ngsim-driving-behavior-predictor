@@ -1,0 +1,3 @@
+Model,Traffic Features,Cluster Features,Hyperparameter,Value,K,Accuracy,Precision,Recall,F1
+Logistic Regression,With Traffic,With Clusters,C,100.0,2,0.7669845586788098,0.10191404839292163,0.7055,0.17810034711265382
+Decision Tree,With Traffic,With Clusters,max_depth,20.0,2,0.950741648624953,0.35914702581369246,0.48,0.41087096083886154
