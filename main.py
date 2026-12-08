@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import argparse
 
 from src.data_loader import load_data
 from src.preprocessing import preprocess_data
@@ -12,8 +13,21 @@ from src.dataset_preparation import (
 )
 from src.regression_models import run_regression_experiments
 from src.regression_visualizations import generate_regression_visualizations
+from src.classification_models import run_classification_experiments
+from src.classification_visualizations import generate_classification_visualizations
+
+def parse_arguments():
+    parser = argparse.ArgumentParser(description="NGSIM Driving Behavior Predictor")
+
+    parser.add_argument("--regression", action="store_true", help="Run regression experiments")
+    parser.add_argument("--classification", action="store_true", help="Run classification experiments")
+    parser.add_argument("--all", action="store_true", help="Run all experiments")
+
+    return parser.parse_args()
 
 def main():
+    args = parse_arguments()
+
     project_root = Path(__file__).resolve().parent
 
     raw_data_path = project_root / "data" / "raw" / "ngsim_us101.csv"
@@ -221,84 +235,183 @@ def main():
 
     print("\nDataset preparation completed successfully.")
 
-    # Run regression experiments
-    print("\nRunning regression experiments...")
+    if args.regression or args.all:
+        # Run regression experiments
+        print("\nRunning regression experiments...")
 
-    regression_results, regression_models, regression_predictions, regression_tuning_results = (
-        run_regression_experiments(train_df, test_df)
-    )
+        regression_results, regression_models, regression_predictions, regression_tuning_results = (
+            run_regression_experiments(train_df, test_df)
+        )
 
-    # Display regression results
-    print("\nRegression Experiment Results:")
-    print(regression_results.to_string(index=False))
+        # Display regression results
+        print("\nRegression Experiment Results:")
+        print(regression_results.to_string(index=False))
 
-    # Display hyperparameter tuning results
-    print("\nRegression Hyperparameter Tuning Results:")
+        # Display hyperparameter tuning results
+        print("\nRegression Hyperparameter Tuning Results:")
 
-    for experiment, scores in regression_tuning_results.items():
-        print(f"\n{experiment}:")
+        for experiment, scores in regression_tuning_results.items():
+            print(f"\n{experiment}:")
 
-        for alpha, mse in scores.items():
-            print(f"Alpha: {alpha}, Mean Validation MSE: {mse:.6f}")
+            for alpha, mse in scores.items():
+                print(f"Alpha: {alpha}, Mean Validation MSE: {mse:.6f}")
 
-    # Verify regression results
-    print("\nRegression Experiment Verification:")
+        # Verify regression results
+        print("\nRegression Experiment Verification:")
 
-    print("Completed experiments:", len(regression_results))
-    print("Trained regression models:", len(regression_models))
-    print("Prediction sets:", len(regression_predictions))
-    print("Hyperparameter tuning experiments:",
-          len(regression_tuning_results))
+        print("Completed experiments:", len(regression_results))
+        print("Trained regression models:", len(regression_models))
+        print("Prediction sets:", len(regression_predictions))
+        print("Hyperparameter tuning experiments:",
+            len(regression_tuning_results))
 
-    assert len(regression_results) == 7
-    assert len(regression_models) == 6
-    assert len(regression_predictions) == 7
-    assert len(regression_tuning_results) == 4
+        assert len(regression_results) == 7
+        assert len(regression_models) == 6
+        assert len(regression_predictions) == 7
+        assert len(regression_tuning_results) == 4
 
-    # Verify prediction dimensions
-    for name, predictions in regression_predictions.items():
-        assert len(predictions) == len(test_df)
+        # Verify prediction dimensions
+        for name, predictions in regression_predictions.items():
+            assert len(predictions) == len(test_df)
 
-        print(f"{name}: {len(predictions)} predictions")
+            print(f"{name}: {len(predictions)} predictions")
 
-    print("\nRegression experiments completed successfully.")    
-    
-    # Generate regression visualizations
-    print("\nGenerating regression visualizations...")
+        print("\nRegression experiments completed successfully.")    
+        
+        # Generate regression visualizations
+        print("\nGenerating regression visualizations...")
 
-    generate_regression_visualizations(regression_results, regression_predictions, regression_tuning_results, test_df, visualizations_dir)
+        generate_regression_visualizations(regression_results, regression_predictions, regression_tuning_results, test_df, visualizations_dir)
 
-    # Export regression experiment results
-    print("\nExporting regression results...")
+        # Export regression experiment results
+        print("\nExporting regression results...")
 
-    results_dir.mkdir(parents=True, exist_ok=True)
+        results_dir.mkdir(parents=True, exist_ok=True)
 
-    regression_results.to_csv(results_dir / "regression_results.csv", index=False)
+        regression_results.to_csv(results_dir / "regression_results.csv", index=False)
 
-    # Export regression hyperparameter tuning results
-    tuning_records = []
+        # Export regression hyperparameter tuning results
+        tuning_records = []
 
-    for experiment, scores in regression_tuning_results.items():
-        for alpha, mse in scores.items():
-            tuning_records.append({
-                "Experiment": experiment,
-                "Alpha": alpha,
-                "Mean Validation MSE": mse
-            })
+        for experiment, scores in regression_tuning_results.items():
+            for alpha, mse in scores.items():
+                tuning_records.append({
+                    "Experiment": experiment,
+                    "Alpha": alpha,
+                    "Mean Validation MSE": mse
+                })
 
-    regression_tuning_df = pd.DataFrame(tuning_records)
+        regression_tuning_df = pd.DataFrame(tuning_records)
 
-    regression_tuning_df.to_csv(results_dir / "regression_tuning_results.csv", index=False)
+        regression_tuning_df.to_csv(results_dir / "regression_tuning_results.csv", index=False)
 
-    # Export regression predictions
-    regression_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_speed_3s"]].copy()
+        # Export regression predictions
+        regression_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_speed_3s"]].copy()
 
-    for name, predictions in regression_predictions.items():
-        regression_predictions_df[name] = predictions
+        for name, predictions in regression_predictions.items():
+            regression_predictions_df[name] = predictions
 
-    regression_predictions_df.to_csv(results_dir / "regression_predictions.csv", index=False)
+        regression_predictions_df.to_csv(results_dir / "regression_predictions.csv", index=False)
 
-    print("\nRegression results exported successfully.")
+        print("\nRegression results exported successfully.")
+
+    if args.classification or args.all:
+        # Run classification experiments
+        print("\nRunning classification experiments...")
+
+        classification_results, classification_models, classification_predictions, classification_tuning_results = run_classification_experiments(train_df, test_df)
+
+        # Display classification results
+        print("\nClassification Experiment Results:")
+        print(classification_results.to_string(index=False))
+
+        # Display hyperparameter tuning results
+        print("\nClassification Hyperparameter Tuning Results:")
+
+        for experiment, scores in classification_tuning_results.items():
+            print(f"\n{experiment}:")
+
+            for parameter, f1 in scores.items():
+                print(f"Parameter: {parameter}, Mean Validation F1: {f1:.6f}")
+
+        # Verify classification results
+        print("\nClassification Experiment Verification:")
+
+        print("Completed experiments:", len(classification_results))
+        print("Trained classification models:", len(classification_models))
+        print("Prediction sets:", len(classification_predictions))
+        print("Hyperparameter tuning experiments:", len(classification_tuning_results))
+
+        assert len(classification_results) == 5
+        assert len(classification_models) == 4
+        assert len(classification_predictions) == 5
+        assert len(classification_tuning_results) == 4
+
+        # Verify prediction dimensions
+        for name, predictions in classification_predictions.items():
+            assert len(predictions) == len(test_df)
+            print(f"{name}: {len(predictions)} predictions")
+
+        print("\nClassification experiments completed successfully.")
+
+        # Generate classification visualizations
+        print("\nGenerating classification visualizations...")
+
+        generate_classification_visualizations(
+            classification_results, classification_models, 
+            classification_predictions, 
+            classification_tuning_results, 
+            test_df, 
+            visualizations_dir
+        )
+
+        # Export classification experiment results
+        print("\nExporting classification results...")
+
+        results_dir.mkdir(parents=True, exist_ok=True)
+        classification_results.to_csv(results_dir / "classification_results.csv", index=False)
+
+        # Export classification hyperparameter tuning results
+        tuning_records = []
+
+        for experiment, scores in classification_tuning_results.items():
+            for parameter, f1 in scores.items():
+                tuning_records.append({
+                    "Experiment": experiment,
+                    "Hyperparameter": "C" if experiment.startswith("logistic") else "max_depth",
+                    "Value": parameter,
+                    "Mean Validation F1": f1
+                })
+
+        classification_tuning_df = pd.DataFrame(tuning_records)
+        classification_tuning_df.to_csv(results_dir / "classification_tuning_results.csv", index=False)
+
+        # Export classification predictions
+        classification_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_lane_change_3s"]].copy()
+
+        for name, predictions in classification_predictions.items():
+            classification_predictions_df[name] = predictions
+
+        classification_predictions_df.to_csv(results_dir / "classification_predictions.csv", index=False)
+
+        # Export Decision Tree feature importance
+        importance_records = []
+
+        for configuration in ["Without Traffic", "With Traffic"]:
+            model = classification_models[f"tree_{configuration}"]
+
+            for feature, importance in zip(model.feature_names_in_, model.feature_importances_):
+                importance_records.append({
+                    "Traffic Features": configuration,
+                    "Feature": feature,
+                    "Importance": importance
+                })
+
+        importance_df = pd.DataFrame(importance_records)
+        importance_df = importance_df.sort_values(["Traffic Features", "Importance"], ascending=[True, False])
+        importance_df.to_csv(results_dir / "decision_tree_feature_importance.csv", index=False)
+
+        print("\nClassification results exported successfully.")
 
 if __name__ == "__main__":
     main()
