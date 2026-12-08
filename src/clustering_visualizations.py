@@ -121,14 +121,22 @@ def plot_cluster_heatmap(profiles: pd.DataFrame, scaler, algorithm: str, output_
     plt.savefig(output_dir / f"{filename}_cluster_heatmap.png", dpi=300)
     plt.close()
 
-def plot_hierarchical_dendrogram(linkage_matrix, output_dir: Path):
+def plot_hierarchical_dendrogram(linkage_matrix, best_k: int, output_dir: Path):
     plt.figure(figsize=(14, 7))
 
-    dendrogram(linkage_matrix, truncate_mode="lastp", p=30, show_leaf_counts=True)
+    # Calculate the cut height for the selected number of clusters
+    lower_distance = linkage_matrix[-best_k, 2]
+    upper_distance = linkage_matrix[-best_k + 1, 2]
+    cut_height = (lower_distance + upper_distance) / 2
+
+    dendrogram(linkage_matrix, truncate_mode="lastp", p=30, show_leaf_counts=True, color_threshold=cut_height, above_threshold_color="gray")
+
+    plt.axhline(y=cut_height, color="red", linestyle="--", linewidth=1.5, label=f"Selected K = {best_k}")
 
     plt.xlabel("Observations or Merged Clusters")
     plt.ylabel("Ward Linkage Distance")
-    plt.title("Hierarchical Clustering Dendrogram")
+    plt.title(f"Hierarchical Clustering Dendrogram (K = {best_k})")
+    plt.legend()
     plt.tight_layout()
 
     plt.savefig(output_dir / "hierarchical_dendrogram.png", dpi=300)
@@ -210,7 +218,7 @@ def generate_clustering_visualizations(clustering_results: dict, classification_
 
     plot_cluster_heatmap(clustering_results["hierarchical_profiles"], clustering_results["clustering_scaler"], "Hierarchical", output_dir)
 
-    plot_hierarchical_dendrogram(clustering_results["linkage_matrix"], output_dir)
+    plot_hierarchical_dendrogram(clustering_results["linkage_matrix"], clustering_results["best_hierarchical_k"], output_dir)
 
     plot_clustering_comparison(clustering_results["comparison_results"], output_dir)
 
