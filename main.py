@@ -15,12 +15,15 @@ from src.regression_models import run_regression_experiments
 from src.regression_visualizations import generate_regression_visualizations
 from src.classification_models import run_classification_experiments
 from src.classification_visualizations import generate_classification_visualizations
+from src.clustering_models import run_clustering_experiments
+from src.clustering_visualizations import generate_clustering_visualizations
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="NGSIM Driving Behavior Predictor")
 
     parser.add_argument("--regression", action="store_true", help="Run regression experiments")
     parser.add_argument("--classification", action="store_true", help="Run classification experiments")
+    parser.add_argument("--clustering", action="store_true", help="Run clustering experiments")
     parser.add_argument("--all", action="store_true", help="Run all experiments")
 
     return parser.parse_args()
@@ -35,6 +38,13 @@ def main():
     labeled_data_path = project_root / "data" / "processed" / "ngsim_us101_labeled.csv"
     visualizations_dir = project_root / "visualizations"
     results_dir = project_root / "results"
+    regression_results_dir = results_dir / "regression"
+    classification_results_dir = results_dir / "classification"
+    clustering_results_dir = results_dir / "clustering"
+
+    regression_visualizations_dir = visualizations_dir / "regression"
+    classification_visualizations_dir = visualizations_dir / "classification"
+    clustering_visualizations_dir = visualizations_dir / "clustering"
 
     # Load raw dataset
     print("Loading raw dataset...")
@@ -281,14 +291,20 @@ def main():
         # Generate regression visualizations
         print("\nGenerating regression visualizations...")
 
-        generate_regression_visualizations(regression_results, regression_predictions, regression_tuning_results, test_df, visualizations_dir)
+        generate_regression_visualizations(
+            regression_results, 
+            regression_predictions, 
+            regression_tuning_results, 
+            test_df, 
+            regression_visualizations_dir
+        )
 
         # Export regression experiment results
         print("\nExporting regression results...")
 
-        results_dir.mkdir(parents=True, exist_ok=True)
+        regression_results_dir.mkdir(parents=True, exist_ok=True)
 
-        regression_results.to_csv(results_dir / "regression_results.csv", index=False)
+        regression_results.to_csv(regression_results_dir / "regression_results.csv", index=False)
 
         # Export regression hyperparameter tuning results
         tuning_records = []
@@ -303,7 +319,7 @@ def main():
 
         regression_tuning_df = pd.DataFrame(tuning_records)
 
-        regression_tuning_df.to_csv(results_dir / "regression_tuning_results.csv", index=False)
+        regression_tuning_df.to_csv(regression_results_dir / "regression_tuning_results.csv", index=False)
 
         # Export regression predictions
         regression_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_speed_3s"]].copy()
@@ -311,7 +327,7 @@ def main():
         for name, predictions in regression_predictions.items():
             regression_predictions_df[name] = predictions
 
-        regression_predictions_df.to_csv(results_dir / "regression_predictions.csv", index=False)
+        regression_predictions_df.to_csv(regression_results_dir / "regression_predictions.csv", index=False)
 
         print("\nRegression results exported successfully.")
 
@@ -358,18 +374,19 @@ def main():
         print("\nGenerating classification visualizations...")
 
         generate_classification_visualizations(
-            classification_results, classification_models, 
+            classification_results, 
+            classification_models, 
             classification_predictions, 
             classification_tuning_results, 
             test_df, 
-            visualizations_dir
+            classification_visualizations_dir
         )
 
         # Export classification experiment results
         print("\nExporting classification results...")
 
-        results_dir.mkdir(parents=True, exist_ok=True)
-        classification_results.to_csv(results_dir / "classification_results.csv", index=False)
+        classification_results_dir.mkdir(parents=True, exist_ok=True)
+        classification_results.to_csv(classification_results_dir / "classification_results.csv", index=False)
 
         # Export classification hyperparameter tuning results
         tuning_records = []
@@ -384,7 +401,7 @@ def main():
                 })
 
         classification_tuning_df = pd.DataFrame(tuning_records)
-        classification_tuning_df.to_csv(results_dir / "classification_tuning_results.csv", index=False)
+        classification_tuning_df.to_csv(classification_results_dir / "classification_tuning_results.csv", index=False)
 
         # Export classification predictions
         classification_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_lane_change_3s"]].copy()
@@ -392,7 +409,7 @@ def main():
         for name, predictions in classification_predictions.items():
             classification_predictions_df[name] = predictions
 
-        classification_predictions_df.to_csv(results_dir / "classification_predictions.csv", index=False)
+        classification_predictions_df.to_csv(classification_results_dir / "classification_predictions.csv", index=False)
 
         # Export Decision Tree feature importance
         importance_records = []
@@ -409,9 +426,150 @@ def main():
 
         importance_df = pd.DataFrame(importance_records)
         importance_df = importance_df.sort_values(["Traffic Features", "Importance"], ascending=[True, False])
-        importance_df.to_csv(results_dir / "decision_tree_feature_importance.csv", index=False)
+        importance_df.to_csv(classification_results_dir / "decision_tree_feature_importance.csv", index=False)
 
         print("\nClassification results exported successfully.")
 
+    if args.clustering or args.all:
+        print("\n" + "=" * 80)
+        print("UNSUPERVISED LEARNING EXPERIMENTS")
+        print("=" * 80)
+
+        clustering_results = run_clustering_experiments(train_df, test_df)
+
+        print("\nK-Means Tuning Results:")
+        print(clustering_results["kmeans_tuning_results"].to_string(index=False))
+
+        print("\nOptimal K-Means Cluster Count:")
+        print(clustering_results["best_k"])
+
+        print("\nK-Means Training Cluster Profiles:")
+        print(clustering_results["kmeans_train_profiles"].to_string(index=False))
+
+        print("\nK-Means Testing Cluster Profiles:")
+        print(clustering_results["kmeans_test_profiles"].to_string(index=False))
+
+        print("\nK-Means Cluster Centroids:")
+        print(clustering_results["kmeans_centroids"].to_string(index=False))
+
+        print("\nK-Means Testing Metrics:")
+        
+        for metric, value in clustering_results["kmeans_test_metrics"].items():
+            print(f"{metric}: {value:.6f}")
+
+        print("\nHierarchical Clustering Tuning Results:")
+        print(clustering_results["hierarchical_tuning_results"].to_string(index=False))
+
+        print("\nOptimal Hierarchical Cluster Count:")
+        print(clustering_results["best_hierarchical_k"])
+
+        print("\nHierarchical Cluster Profiles:")
+        print(clustering_results["hierarchical_profiles"].to_string(index=False))
+
+        print("\nClustering Algorithm Comparison:")
+        print(clustering_results["comparison_results"].to_string(index=False))
+
+        print("\nCluster-Enhanced Classification Results:")
+        print(clustering_results["classification_results"].to_string(index=False))
+
+        print("\nCluster-Enhanced Classification Hyperparameter Tuning:")
+
+        for experiment, scores in clustering_results["classification_tuning_results"].items():
+            print(f"\n{experiment}")
+
+            for parameter, score in scores.items():
+                print(f"Parameter: {parameter} | Mean Validation F1: {score:.6f}")
+
+        print("\nSelected Cluster Counts Across Cross-Validation Folds:")
+        print(clustering_results["selected_clusters"])
+
+        print(f"\nTotal Clustering Execution Time: {clustering_results['total_time']:.2f} seconds")
+
+        # Generate clustering visualizations
+        print("\nGenerating clustering visualizations...")
+
+        classification_results_path = classification_results_dir / "classification_results.csv"
+
+        if classification_results_path.exists():
+            baseline_classification_results = pd.read_csv(classification_results_path)
+            generate_clustering_visualizations(clustering_results, baseline_classification_results, clustering_visualizations_dir)
+        else:
+            print("Classification results not found. Run --classification to enable the classification comparison.")
+
+        # Export clustering results
+        print("\nExporting clustering results...")
+
+        clustering_results_dir.mkdir(parents=True, exist_ok=True)
+
+        clustering_results["kmeans_tuning_results"].to_csv(clustering_results_dir / "kmeans_tuning_results.csv", index=False)
+
+        clustering_results["kmeans_train_profiles"].to_csv(clustering_results_dir / "kmeans_train_profiles.csv", index=False)
+
+        clustering_results["kmeans_test_profiles"].to_csv(clustering_results_dir / "kmeans_test_profiles.csv", index=False)
+
+        clustering_results["kmeans_centroids"].to_csv(clustering_results_dir / "kmeans_centroids.csv", index=False)
+
+        clustering_results["hierarchical_tuning_results"].to_csv(clustering_results_dir / "hierarchical_tuning_results.csv", index=False)
+
+        clustering_results["hierarchical_profiles"].to_csv(clustering_results_dir / "hierarchical_cluster_profiles.csv", index=False)
+
+        clustering_results["comparison_results"].to_csv(clustering_results_dir / "clustering_algorithm_comparison.csv", index=False)
+
+        clustering_results["classification_results"].to_csv(clustering_results_dir / "cluster_classification_results.csv", index=False)
+
+        # Export K-Means testing metrics
+        kmeans_test_metrics_df = pd.DataFrame([clustering_results["kmeans_test_metrics"]])
+
+        kmeans_test_metrics_df.insert(0, "K", clustering_results["best_k"])
+
+        kmeans_test_metrics_df.to_csv(clustering_results_dir / "kmeans_test_metrics.csv", index=False)
+
+        # Export cluster-enhanced classification tuning results
+        tuning_records = []
+
+        for experiment, scores in clustering_results["classification_tuning_results"].items():
+            for parameter, f1 in scores.items():
+                tuning_records.append({
+                    "Experiment": experiment,
+                    "Hyperparameter": "C" if experiment.startswith("logistic") else "max_depth",
+                    "Value": parameter,
+                    "Mean Validation F1": f1
+                })
+
+        cluster_classification_tuning_df = pd.DataFrame(tuning_records)
+
+        cluster_classification_tuning_df.to_csv(clustering_results_dir / "cluster_classification_tuning_results.csv", index=False)
+
+        # Export selected cluster counts across cross-validation folds
+        selected_clusters_df = pd.DataFrame({
+            "Fold": range(1, len(clustering_results["selected_clusters"]) + 1),
+            "K": clustering_results["selected_clusters"]
+        })
+
+        selected_clusters_df.to_csv(clustering_results_dir / "clustering_cv_selected_k.csv", index=False)
+
+        # Export cluster-enhanced classification predictions
+        cluster_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_lane_change_3s"]].copy()
+
+        for name, predictions in clustering_results["classification_predictions"].items():
+            cluster_predictions_df[name] = predictions
+
+        cluster_predictions_df.to_csv(clustering_results_dir / "cluster_classification_predictions.csv", index=False)
+
+        # Export cluster-enhanced Decision Tree feature importance
+        model = clustering_results["classification_models"]["tree_With Clusters"]
+
+        importance_df = pd.DataFrame({
+            "Feature": model.feature_names_in_,
+            "Importance": model.feature_importances_
+        })
+
+        importance_df = importance_df.sort_values("Importance", ascending=False)
+
+        importance_df.to_csv(clustering_results_dir / "cluster_decision_tree_feature_importance.csv", index=False)
+
+        print("\nClustering results exported successfully.")
+
+        
 if __name__ == "__main__":
     main()
