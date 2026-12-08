@@ -1,0 +1,21 @@
+Experiment,Hyperparameter,Value,Mean Validation F1
+logistic_Without Traffic,C,0.01,0.16601818092682036
+logistic_Without Traffic,C,0.1,0.16694775888008004
+logistic_Without Traffic,C,1.0,0.167582302979788
+logistic_Without Traffic,C,10.0,0.16770064421953298
+logistic_Without Traffic,C,100.0,0.16781559919625272
+tree_Without Traffic,max_depth,3.0,0.1931516874372113
+tree_Without Traffic,max_depth,5.0,0.2568118280674176
+tree_Without Traffic,max_depth,10.0,0.2885572944907606
+tree_Without Traffic,max_depth,15.0,0.3136934305714827
+tree_Without Traffic,max_depth,20.0,0.36524155268348124
+logistic_With Traffic,C,0.01,0.17226003556178301
+logistic_With Traffic,C,0.1,0.17585380736807665
+logistic_With Traffic,C,1.0,0.176427250782024
+logistic_With Traffic,C,10.0,0.17652106663331832
+logistic_With Traffic,C,100.0,0.17651100048086427
+tree_With Traffic,max_depth,3.0,0.19922314499240054
+tree_With Traffic,max_depth,5.0,0.27200242502838784
+tree_With Traffic,max_depth,10.0,0.27475030932274624
+tree_With Traffic,max_depth,15.0,0.31596945032552626
+tree_With Traffic,max_depth,20.0,0.3646713675364089

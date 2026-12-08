@@ -1,0 +1,409 @@
+Loading raw dataset...
+Raw dataset shape: (332936, 25)
+
+Preprocessing dataset...
+All data validation checks passed.
+Processed dataset shape: (332936, 18)
+
+Data preprocessing completed successfully.
+
+Export Verification:
+Shape: (332936, 18)
+Unique vehicles: 785
+Missing values: 0
+Duplicate observations: 0
+<class 'pandas.DataFrame'>
+RangeIndex: 332936 entries, 0 to 332935
+Data columns (total 18 columns):
+ #   Column         Non-Null Count   Dtype  
+---  ------         --------------   -----  
+ 0   Vehicle_ID     332936 non-null  int64  
+ 1   Frame_ID       332936 non-null  int64  
+ 2   Total_Frames   332936 non-null  int64  
+ 3   Global_Time    332936 non-null  int64  
+ 4   Local_X        332936 non-null  float64
+ 5   Local_Y        332936 non-null  float64
+ 6   Global_X       332936 non-null  float64
+ 7   v_length       332936 non-null  float64
+ 8   v_Width        332936 non-null  float64
+ 9   v_Class        332936 non-null  int64  
+ 10  v_Vel          332936 non-null  float64
+ 11  v_Acc          332936 non-null  float64
+ 12  Lane_ID        332936 non-null  int64  
+ 13  Preceding      332936 non-null  int64  
+ 14  Following      332936 non-null  int64  
+ 15  Space_Headway  332936 non-null  float64
+ 16  Time_Headway   332936 non-null  float64
+ 17  Global_Y       332936 non-null  float64
+dtypes: float64(10), int64(8)
+memory usage: 45.7 MB
+
+Constructing prediction targets...
+Labeled dataset shape: (309495, 20)
+Observations removed: 23441
+Missing values: 0
+
+Regression Target Summary:
+count    309495.000000
+mean         43.850934
+std          13.713960
+min           0.000000
+25%          35.640000
+50%          44.990000
+75%          54.000000
+max          95.300000
+Name: target_speed_3s, dtype: float64
+
+Classification Target Distribution:
+target_lane_change_3s
+0    297930
+1     11565
+Name: count, dtype: int64
+
+Classification Target Proportions:
+target_lane_change_3s
+0    0.962633
+1    0.037367
+Name: proportion, dtype: float64
+
+Prediction target construction completed successfully.
+
+Engineering features...
+Feature-engineered dataset shape: (309495, 37)
+Engineered features: 19
+
+Final Dataset Verification:
+Shape: (286262, 39)
+Unique vehicles: 772
+Observations removed: 46674
+Missing values: 0
+Duplicate observations: 0
+
+Final Classification Target Distribution:
+target_lane_change_3s
+0    276226
+1     10036
+Name: count, dtype: int64
+
+Final Classification Target Proportions:
+target_lane_change_3s
+0    0.964941
+1    0.035059
+Name: proportion, dtype: float64
+
+Feature engineering completed successfully.
+
+Splitting dataset into training and testing sets...
+Training observations: 230373
+Testing observations: 55889
+Training vehicles: 617
+Testing vehicles: 155
+Overlapping vehicles: 0
+
+Preparing dataset with traffic features...
+X_train shape: (230373, 38)
+X_test shape: (55889, 38)
+
+Preparing dataset without traffic features...
+X_train shape: (230373, 28)
+X_test shape: (55889, 28)
+
+Prepared Dataset Verification:
+
+With traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Without traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Training Classification Target Proportions:
+target_lane_change_3s
+0    0.965117
+1    0.034883
+Name: proportion, dtype: float64
+
+Testing Classification Target Proportions:
+target_lane_change_3s
+0    0.964215
+1    0.035785
+Name: proportion, dtype: float64
+
+Creating grouped cross-validation splits...
+
+Fold 1:
+Training observations: 184294
+Validation observations: 46079
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1925
+
+Fold 2:
+Training observations: 184295
+Validation observations: 46078
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1372
+
+Fold 3:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1802
+
+Fold 4:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 492
+Validation vehicles: 125
+Overlapping vehicles: 0
+Validation positive targets: 1561
+
+Fold 5:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1376
+
+Dataset preparation completed successfully.
+
+Running classification experiments...
+
+Running classification experiments: Without Traffic
+Tuning Logistic Regression...
+
+Fold 1/5
+Parameter: 0.01 | F1: 0.171513 | Time: 0.73s
+Parameter: 0.1 | F1: 0.170603 | Time: 0.53s
+Parameter: 1.0 | F1: 0.170496 | Time: 0.39s
+Parameter: 10.0 | F1: 0.170428 | Time: 0.40s
+Parameter: 100.0 | F1: 0.170447 | Time: 0.44s
+
+Fold 2/5
+Parameter: 0.01 | F1: 0.152547 | Time: 0.45s
+Parameter: 0.1 | F1: 0.150805 | Time: 0.62s
+Parameter: 1.0 | F1: 0.151411 | Time: 0.56s
+Parameter: 10.0 | F1: 0.151331 | Time: 0.77s
+Parameter: 100.0 | F1: 0.151479 | Time: 0.70s
+
+Fold 3/5
+Parameter: 0.01 | F1: 0.169168 | Time: 0.42s
+Parameter: 0.1 | F1: 0.167301 | Time: 0.63s
+Parameter: 1.0 | F1: 0.168473 | Time: 0.69s
+Parameter: 10.0 | F1: 0.168343 | Time: 0.66s
+Parameter: 100.0 | F1: 0.168331 | Time: 0.72s
+
+Fold 4/5
+Parameter: 0.01 | F1: 0.171894 | Time: 0.43s
+Parameter: 0.1 | F1: 0.174000 | Time: 0.71s
+Parameter: 1.0 | F1: 0.174454 | Time: 0.67s
+Parameter: 10.0 | F1: 0.174827 | Time: 0.79s
+Parameter: 100.0 | F1: 0.175028 | Time: 0.77s
+
+Fold 5/5
+Parameter: 0.01 | F1: 0.164970 | Time: 0.39s
+Parameter: 0.1 | F1: 0.172029 | Time: 0.54s
+Parameter: 1.0 | F1: 0.173079 | Time: 0.58s
+Parameter: 10.0 | F1: 0.173574 | Time: 0.62s
+Parameter: 100.0 | F1: 0.173794 | Time: 0.65s
+
+Total tuning time: 15.24 seconds
+Best Logistic Regression C: 100.0
+Training Logistic Regression...
+Tuning Decision Tree...
+
+Fold 1/5
+Parameter: 3 | F1: 0.180400 | Time: 0.54s
+Parameter: 5 | F1: 0.230746 | Time: 0.84s
+Parameter: 10 | F1: 0.308758 | Time: 1.58s
+Parameter: 15 | F1: 0.306706 | Time: 2.03s
+Parameter: 20 | F1: 0.382126 | Time: 2.02s
+
+Fold 2/5
+Parameter: 3 | F1: 0.164254 | Time: 0.53s
+Parameter: 5 | F1: 0.302082 | Time: 0.85s
+Parameter: 10 | F1: 0.249251 | Time: 1.61s
+Parameter: 15 | F1: 0.315724 | Time: 1.96s
+Parameter: 20 | F1: 0.395179 | Time: 2.09s
+
+Fold 3/5
+Parameter: 3 | F1: 0.164761 | Time: 0.54s
+Parameter: 5 | F1: 0.194757 | Time: 0.88s
+Parameter: 10 | F1: 0.316526 | Time: 1.55s
+Parameter: 15 | F1: 0.376822 | Time: 1.83s
+Parameter: 20 | F1: 0.425197 | Time: 1.98s
+
+Fold 4/5
+Parameter: 3 | F1: 0.321073 | Time: 1.01s
+Parameter: 5 | F1: 0.276998 | Time: 0.95s
+Parameter: 10 | F1: 0.275569 | Time: 1.66s
+Parameter: 15 | F1: 0.282840 | Time: 2.23s
+Parameter: 20 | F1: 0.304529 | Time: 2.39s
+
+Fold 5/5
+Parameter: 3 | F1: 0.135271 | Time: 0.56s
+Parameter: 5 | F1: 0.279476 | Time: 0.90s
+Parameter: 10 | F1: 0.292683 | Time: 1.65s
+Parameter: 15 | F1: 0.286374 | Time: 2.04s
+Parameter: 20 | F1: 0.319177 | Time: 2.26s
+
+Total tuning time: 36.99 seconds
+Best Decision Tree max_depth: 20
+Training Decision Tree...
+
+Running classification experiments: With Traffic
+Tuning Logistic Regression...
+
+Fold 1/5
+Parameter: 0.01 | F1: 0.186044 | Time: 0.48s
+Parameter: 0.1 | F1: 0.188474 | Time: 0.63s
+Parameter: 1.0 | F1: 0.189449 | Time: 0.73s
+Parameter: 10.0 | F1: 0.189385 | Time: 0.95s
+Parameter: 100.0 | F1: 0.189472 | Time: 0.85s
+
+Fold 2/5
+Parameter: 0.01 | F1: 0.159791 | Time: 0.43s
+Parameter: 0.1 | F1: 0.160460 | Time: 0.83s
+Parameter: 1.0 | F1: 0.160056 | Time: 1.04s
+Parameter: 10.0 | F1: 0.160012 | Time: 0.73s
+Parameter: 100.0 | F1: 0.159819 | Time: 0.83s
+
+Fold 3/5
+Parameter: 0.01 | F1: 0.169472 | Time: 0.40s
+Parameter: 0.1 | F1: 0.172655 | Time: 0.89s
+Parameter: 1.0 | F1: 0.173040 | Time: 0.77s
+Parameter: 10.0 | F1: 0.173163 | Time: 0.84s
+Parameter: 100.0 | F1: 0.173140 | Time: 0.85s
+
+Fold 4/5
+Parameter: 0.01 | F1: 0.172145 | Time: 0.42s
+Parameter: 0.1 | F1: 0.181115 | Time: 0.75s
+Parameter: 1.0 | F1: 0.182583 | Time: 0.84s
+Parameter: 10.0 | F1: 0.182746 | Time: 0.70s
+Parameter: 100.0 | F1: 0.182963 | Time: 1.18s
+
+Fold 5/5
+Parameter: 0.01 | F1: 0.173849 | Time: 0.41s
+Parameter: 0.1 | F1: 0.176565 | Time: 0.64s
+Parameter: 1.0 | F1: 0.177008 | Time: 0.74s
+Parameter: 10.0 | F1: 0.177300 | Time: 0.84s
+Parameter: 100.0 | F1: 0.177161 | Time: 0.97s
+
+Total tuning time: 19.35 seconds
+Best Logistic Regression C: 10.0
+Training Logistic Regression...
+Tuning Decision Tree...
+
+Fold 1/5
+Parameter: 3 | F1: 0.202247 | Time: 0.73s
+Parameter: 5 | F1: 0.307290 | Time: 1.18s
+Parameter: 10 | F1: 0.282640 | Time: 2.24s
+Parameter: 15 | F1: 0.323999 | Time: 2.82s
+Parameter: 20 | F1: 0.391571 | Time: 2.91s
+
+Fold 2/5
+Parameter: 3 | F1: 0.164254 | Time: 0.73s
+Parameter: 5 | F1: 0.253004 | Time: 1.17s
+Parameter: 10 | F1: 0.257223 | Time: 2.20s
+Parameter: 15 | F1: 0.294745 | Time: 2.82s
+Parameter: 20 | F1: 0.352701 | Time: 3.40s
+
+Fold 3/5
+Parameter: 3 | F1: 0.173483 | Time: 0.75s
+Parameter: 5 | F1: 0.196907 | Time: 1.17s
+Parameter: 10 | F1: 0.291377 | Time: 2.13s
+Parameter: 15 | F1: 0.359828 | Time: 2.76s
+Parameter: 20 | F1: 0.363233 | Time: 2.96s
+
+Fold 4/5
+Parameter: 3 | F1: 0.321073 | Time: 0.72s
+Parameter: 5 | F1: 0.348002 | Time: 1.23s
+Parameter: 10 | F1: 0.290807 | Time: 2.57s
+Parameter: 15 | F1: 0.315910 | Time: 2.88s
+Parameter: 20 | F1: 0.395585 | Time: 3.05s
+
+Fold 5/5
+Parameter: 3 | F1: 0.135058 | Time: 0.74s
+Parameter: 5 | F1: 0.254809 | Time: 1.17s
+Parameter: 10 | F1: 0.251704 | Time: 2.19s
+Parameter: 15 | F1: 0.285364 | Time: 2.81s
+Parameter: 20 | F1: 0.320268 | Time: 3.24s
+
+Total tuning time: 51.28 seconds
+Best Decision Tree max_depth: 20
+Training Decision Tree...
+
+Classification Experiment Results:
+                  Model Traffic Features Hyperparameter  Value  Accuracy  Precision  Recall       F1
+Majority-Class Baseline              N/A            NaN    NaN  0.964215   0.000000  0.0000 0.000000
+    Logistic Regression  Without Traffic              C  100.0  0.744583   0.097198  0.7405 0.171840
+          Decision Tree  Without Traffic      max_depth   20.0  0.949078   0.337931  0.4410 0.382646
+    Logistic Regression     With Traffic              C   10.0  0.766877   0.101985  0.7065 0.178240
+          Decision Tree     With Traffic      max_depth   20.0  0.948398   0.342256  0.4795 0.399417
+
+Classification Hyperparameter Tuning Results:
+
+logistic_Without Traffic:
+Parameter: 0.01, Mean Validation F1: 0.166018
+Parameter: 0.1, Mean Validation F1: 0.166948
+Parameter: 1.0, Mean Validation F1: 0.167582
+Parameter: 10.0, Mean Validation F1: 0.167701
+Parameter: 100.0, Mean Validation F1: 0.167816
+
+tree_Without Traffic:
+Parameter: 3, Mean Validation F1: 0.193152
+Parameter: 5, Mean Validation F1: 0.256812
+Parameter: 10, Mean Validation F1: 0.288557
+Parameter: 15, Mean Validation F1: 0.313693
+Parameter: 20, Mean Validation F1: 0.365242
+
+logistic_With Traffic:
+Parameter: 0.01, Mean Validation F1: 0.172260
+Parameter: 0.1, Mean Validation F1: 0.175854
+Parameter: 1.0, Mean Validation F1: 0.176427
+Parameter: 10.0, Mean Validation F1: 0.176521
+Parameter: 100.0, Mean Validation F1: 0.176511
+
+tree_With Traffic:
+Parameter: 3, Mean Validation F1: 0.199223
+Parameter: 5, Mean Validation F1: 0.272002
+Parameter: 10, Mean Validation F1: 0.274750
+Parameter: 15, Mean Validation F1: 0.315969
+Parameter: 20, Mean Validation F1: 0.364671
+
+Classification Experiment Verification:
+Completed experiments: 5
+Trained classification models: 4
+Prediction sets: 5
+Hyperparameter tuning experiments: 4
+baseline: 55889 predictions
+logistic_Without Traffic: 55889 predictions
+tree_Without Traffic: 55889 predictions
+logistic_With Traffic: 55889 predictions
+tree_With Traffic: 55889 predictions
+
+Classification experiments completed successfully.
+
+Generating classification visualizations...
+Classification visualizations generated successfully.
+
+Exporting classification results...
+
+Classification results exported successfully.
