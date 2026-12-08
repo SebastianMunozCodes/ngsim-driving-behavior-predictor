@@ -124,12 +124,11 @@ def plot_cluster_heatmap(profiles: pd.DataFrame, scaler, algorithm: str, output_
 def plot_hierarchical_dendrogram(linkage_matrix, best_k: int, output_dir: Path):
     plt.figure(figsize=(14, 7))
 
-    # Calculate the cut height for the selected number of clusters
     lower_distance = linkage_matrix[-best_k, 2]
     upper_distance = linkage_matrix[-best_k + 1, 2]
     cut_height = (lower_distance + upper_distance) / 2
 
-    dendrogram(linkage_matrix, truncate_mode="lastp", p=30, show_leaf_counts=True, color_threshold=cut_height, above_threshold_color="gray")
+    dendrogram(linkage_matrix, truncate_mode="lastp", p=30, show_leaf_counts=True)
 
     plt.axhline(y=cut_height, color="red", linestyle="--", linewidth=1.5, label=f"Selected K = {best_k}")
 
