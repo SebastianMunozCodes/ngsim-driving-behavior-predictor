@@ -1,0 +1,5 @@
+Model,Traffic Features,Best Epoch,Completed Epochs,Validation MSE,Validation R2,Training Time,Validation Accuracy,Validation Precision,Validation Recall,Validation F1
+Neural Network Regression,Without Traffic,5,10,20.1739227532988,0.8992001327421497,5.568292249983642,,,,
+Neural Network Classification,Without Traffic,31,36,,,17.759045334008988,0.9158897446291042,0.2222222222222222,0.5894039735099338,0.3227561196736174
+Neural Network Regression,With Traffic,3,8,14.510360486013512,0.9274983636677924,4.289499792008428,,,,
+Neural Network Classification,With Traffic,14,19,,,9.830018832988571,0.9082331216502274,0.2069910897875257,0.6,0.30779684049600814

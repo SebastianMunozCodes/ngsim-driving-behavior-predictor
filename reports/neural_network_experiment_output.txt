@@ -1,0 +1,551 @@
+Loading raw dataset...
+Raw dataset shape: (332936, 25)
+
+Preprocessing dataset...
+All data validation checks passed.
+Processed dataset shape: (332936, 18)
+
+Data preprocessing completed successfully.
+
+Export Verification:
+Shape: (332936, 18)
+Unique vehicles: 785
+Missing values: 0
+Duplicate observations: 0
+<class 'pandas.DataFrame'>
+RangeIndex: 332936 entries, 0 to 332935
+Data columns (total 18 columns):
+ #   Column         Non-Null Count   Dtype  
+---  ------         --------------   -----  
+ 0   Vehicle_ID     332936 non-null  int64  
+ 1   Frame_ID       332936 non-null  int64  
+ 2   Total_Frames   332936 non-null  int64  
+ 3   Global_Time    332936 non-null  int64  
+ 4   Local_X        332936 non-null  float64
+ 5   Local_Y        332936 non-null  float64
+ 6   Global_X       332936 non-null  float64
+ 7   v_length       332936 non-null  float64
+ 8   v_Width        332936 non-null  float64
+ 9   v_Class        332936 non-null  int64  
+ 10  v_Vel          332936 non-null  float64
+ 11  v_Acc          332936 non-null  float64
+ 12  Lane_ID        332936 non-null  int64  
+ 13  Preceding      332936 non-null  int64  
+ 14  Following      332936 non-null  int64  
+ 15  Space_Headway  332936 non-null  float64
+ 16  Time_Headway   332936 non-null  float64
+ 17  Global_Y       332936 non-null  float64
+dtypes: float64(10), int64(8)
+memory usage: 45.7 MB
+
+Constructing prediction targets...
+Labeled dataset shape: (309495, 20)
+Observations removed: 23441
+Missing values: 0
+
+Regression Target Summary:
+count    309495.000000
+mean         43.850934
+std          13.713960
+min           0.000000
+25%          35.640000
+50%          44.990000
+75%          54.000000
+max          95.300000
+Name: target_speed_3s, dtype: float64
+
+Classification Target Distribution:
+target_lane_change_3s
+0    297930
+1     11565
+Name: count, dtype: int64
+
+Classification Target Proportions:
+target_lane_change_3s
+0    0.962633
+1    0.037367
+Name: proportion, dtype: float64
+
+Prediction target construction completed successfully.
+
+Engineering features...
+Feature-engineered dataset shape: (309495, 37)
+Engineered features: 19
+
+Final Dataset Verification:
+Shape: (286262, 39)
+Unique vehicles: 772
+Observations removed: 46674
+Missing values: 0
+Duplicate observations: 0
+
+Final Classification Target Distribution:
+target_lane_change_3s
+0    276226
+1     10036
+Name: count, dtype: int64
+
+Final Classification Target Proportions:
+target_lane_change_3s
+0    0.964941
+1    0.035059
+Name: proportion, dtype: float64
+
+Feature engineering completed successfully.
+
+Splitting dataset into training and testing sets...
+Training observations: 230373
+Testing observations: 55889
+Training vehicles: 617
+Testing vehicles: 155
+Overlapping vehicles: 0
+
+Preparing dataset with traffic features...
+X_train shape: (230373, 38)
+X_test shape: (55889, 38)
+
+Preparing dataset without traffic features...
+X_train shape: (230373, 28)
+X_test shape: (55889, 28)
+
+Prepared Dataset Verification:
+
+With traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Without traffic:
+Training missing values: 0
+Testing missing values: 0
+Regression training targets: (230373,)
+Regression testing targets: (55889,)
+Classification training targets: (230373,)
+Classification testing targets: (55889,)
+Matching feature columns: True
+
+Training Classification Target Proportions:
+target_lane_change_3s
+0    0.965117
+1    0.034883
+Name: proportion, dtype: float64
+
+Testing Classification Target Proportions:
+target_lane_change_3s
+0    0.964215
+1    0.035785
+Name: proportion, dtype: float64
+
+Creating grouped cross-validation splits...
+
+Fold 1:
+Training observations: 184294
+Validation observations: 46079
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1925
+
+Fold 2:
+Training observations: 184295
+Validation observations: 46078
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1372
+
+Fold 3:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1802
+
+Fold 4:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 492
+Validation vehicles: 125
+Overlapping vehicles: 0
+Validation positive targets: 1561
+
+Fold 5:
+Training observations: 184301
+Validation observations: 46072
+Training vehicles: 494
+Validation vehicles: 123
+Overlapping vehicles: 0
+Validation positive targets: 1376
+
+Dataset preparation completed successfully.
+
+================================================================================
+NEURAL NETWORK EXPERIMENTS
+================================================================================
+
+Neural Network Validation Split:
+Training observations: 185967
+Validation observations: 44406
+Training vehicles: 493
+Validation vehicles: 124
+
+================================================================================
+NEURAL NETWORK EXPERIMENTS: WITHOUT TRAFFIC
+================================================================================
+
+Training Regression Neural Network — Without Traffic
+Epoch 1/50
+727/727 - 1s - 2ms/step - loss: 0.1273 - mae: 0.2698 - val_loss: 0.1088 - val_mae: 0.2512
+Epoch 2/50
+727/727 - 0s - 659us/step - loss: 0.1072 - mae: 0.2490 - val_loss: 0.1058 - val_mae: 0.2482
+Epoch 3/50
+727/727 - 0s - 649us/step - loss: 0.1017 - mae: 0.2425 - val_loss: 0.1046 - val_mae: 0.2469
+Epoch 4/50
+727/727 - 0s - 687us/step - loss: 0.0983 - mae: 0.2384 - val_loss: 0.1041 - val_mae: 0.2465
+Epoch 5/50
+727/727 - 0s - 594us/step - loss: 0.0956 - mae: 0.2352 - val_loss: 0.1037 - val_mae: 0.2463
+Epoch 6/50
+727/727 - 0s - 581us/step - loss: 0.0935 - mae: 0.2326 - val_loss: 0.1042 - val_mae: 0.2469
+Epoch 7/50
+727/727 - 0s - 609us/step - loss: 0.0916 - mae: 0.2303 - val_loss: 0.1044 - val_mae: 0.2470
+Epoch 8/50
+727/727 - 0s - 578us/step - loss: 0.0900 - mae: 0.2283 - val_loss: 0.1042 - val_mae: 0.2468
+Epoch 9/50
+727/727 - 0s - 587us/step - loss: 0.0886 - mae: 0.2264 - val_loss: 0.1047 - val_mae: 0.2470
+Epoch 10/50
+727/727 - 0s - 578us/step - loss: 0.0872 - mae: 0.2246 - val_loss: 0.1053 - val_mae: 0.2476
+
+Best Regression Epoch: 5
+Validation MSE: 20.173923
+
+Retraining Regression Neural Network...
+Epoch 1/5
+900/900 - 1s - 1ms/step - loss: 0.1219 - mae: 0.2642
+Epoch 2/5
+900/900 - 0s - 488us/step - loss: 0.1044 - mae: 0.2457
+Epoch 3/5
+900/900 - 0s - 487us/step - loss: 0.0999 - mae: 0.2403
+Epoch 4/5
+900/900 - 0s - 517us/step - loss: 0.0968 - mae: 0.2364
+Epoch 5/5
+900/900 - 0s - 523us/step - loss: 0.0941 - mae: 0.2333
+
+Training Classification Neural Network — Without Traffic
+Epoch 1/50
+727/727 - 1s - 2ms/step - accuracy: 0.8002 - loss: 0.4788 - val_accuracy: 0.8400 - val_loss: 0.4458
+Epoch 2/50
+727/727 - 0s - 637us/step - accuracy: 0.8617 - loss: 0.4020 - val_accuracy: 0.8400 - val_loss: 0.4178
+Epoch 3/50
+727/727 - 0s - 641us/step - accuracy: 0.8712 - loss: 0.3661 - val_accuracy: 0.8352 - val_loss: 0.4062
+Epoch 4/50
+727/727 - 0s - 630us/step - accuracy: 0.8778 - loss: 0.3371 - val_accuracy: 0.8341 - val_loss: 0.3987
+Epoch 5/50
+727/727 - 0s - 626us/step - accuracy: 0.8833 - loss: 0.3135 - val_accuracy: 0.8313 - val_loss: 0.3971
+Epoch 6/50
+727/727 - 0s - 622us/step - accuracy: 0.8865 - loss: 0.2947 - val_accuracy: 0.8313 - val_loss: 0.3923
+Epoch 7/50
+727/727 - 0s - 627us/step - accuracy: 0.8899 - loss: 0.2793 - val_accuracy: 0.8397 - val_loss: 0.3771
+Epoch 8/50
+727/727 - 0s - 633us/step - accuracy: 0.8932 - loss: 0.2659 - val_accuracy: 0.8435 - val_loss: 0.3673
+Epoch 9/50
+727/727 - 0s - 622us/step - accuracy: 0.8967 - loss: 0.2538 - val_accuracy: 0.8517 - val_loss: 0.3519
+Epoch 10/50
+727/727 - 0s - 664us/step - accuracy: 0.9004 - loss: 0.2423 - val_accuracy: 0.8541 - val_loss: 0.3469
+Epoch 11/50
+727/727 - 0s - 622us/step - accuracy: 0.9038 - loss: 0.2319 - val_accuracy: 0.8610 - val_loss: 0.3350
+Epoch 12/50
+727/727 - 0s - 628us/step - accuracy: 0.9072 - loss: 0.2219 - val_accuracy: 0.8662 - val_loss: 0.3245
+Epoch 13/50
+727/727 - 0s - 624us/step - accuracy: 0.9105 - loss: 0.2124 - val_accuracy: 0.8706 - val_loss: 0.3164
+Epoch 14/50
+727/727 - 0s - 623us/step - accuracy: 0.9138 - loss: 0.2032 - val_accuracy: 0.8778 - val_loss: 0.3034
+Epoch 15/50
+727/727 - 0s - 617us/step - accuracy: 0.9165 - loss: 0.1946 - val_accuracy: 0.8817 - val_loss: 0.2974
+Epoch 16/50
+727/727 - 0s - 623us/step - accuracy: 0.9195 - loss: 0.1864 - val_accuracy: 0.8810 - val_loss: 0.2998
+Epoch 17/50
+727/727 - 0s - 625us/step - accuracy: 0.9221 - loss: 0.1790 - val_accuracy: 0.8844 - val_loss: 0.2955
+Epoch 18/50
+727/727 - 1s - 980us/step - accuracy: 0.9250 - loss: 0.1718 - val_accuracy: 0.8849 - val_loss: 0.2979
+Epoch 19/50
+727/727 - 0s - 624us/step - accuracy: 0.9273 - loss: 0.1652 - val_accuracy: 0.8878 - val_loss: 0.2948
+Epoch 20/50
+727/727 - 0s - 650us/step - accuracy: 0.9298 - loss: 0.1587 - val_accuracy: 0.8898 - val_loss: 0.2927
+Epoch 21/50
+727/727 - 0s - 627us/step - accuracy: 0.9319 - loss: 0.1528 - val_accuracy: 0.8894 - val_loss: 0.2964
+Epoch 22/50
+727/727 - 0s - 636us/step - accuracy: 0.9340 - loss: 0.1474 - val_accuracy: 0.8956 - val_loss: 0.2857
+Epoch 23/50
+727/727 - 0s - 618us/step - accuracy: 0.9360 - loss: 0.1423 - val_accuracy: 0.8995 - val_loss: 0.2804
+Epoch 24/50
+727/727 - 0s - 622us/step - accuracy: 0.9378 - loss: 0.1377 - val_accuracy: 0.9006 - val_loss: 0.2815
+Epoch 25/50
+727/727 - 0s - 621us/step - accuracy: 0.9395 - loss: 0.1335 - val_accuracy: 0.9016 - val_loss: 0.2834
+Epoch 26/50
+727/727 - 0s - 623us/step - accuracy: 0.9415 - loss: 0.1291 - val_accuracy: 0.9054 - val_loss: 0.2795
+Epoch 27/50
+727/727 - 0s - 621us/step - accuracy: 0.9429 - loss: 0.1254 - val_accuracy: 0.9060 - val_loss: 0.2804
+Epoch 28/50
+727/727 - 0s - 634us/step - accuracy: 0.9446 - loss: 0.1217 - val_accuracy: 0.9096 - val_loss: 0.2736
+Epoch 29/50
+727/727 - 0s - 626us/step - accuracy: 0.9459 - loss: 0.1179 - val_accuracy: 0.9125 - val_loss: 0.2716
+Epoch 30/50
+727/727 - 0s - 617us/step - accuracy: 0.9473 - loss: 0.1156 - val_accuracy: 0.9132 - val_loss: 0.2735
+Epoch 31/50
+727/727 - 1s - 707us/step - accuracy: 0.9489 - loss: 0.1114 - val_accuracy: 0.9159 - val_loss: 0.2715
+Epoch 32/50
+727/727 - 0s - 619us/step - accuracy: 0.9500 - loss: 0.1088 - val_accuracy: 0.9153 - val_loss: 0.2775
+Epoch 33/50
+727/727 - 0s - 627us/step - accuracy: 0.9509 - loss: 0.1064 - val_accuracy: 0.9167 - val_loss: 0.2773
+Epoch 34/50
+727/727 - 0s - 638us/step - accuracy: 0.9516 - loss: 0.1042 - val_accuracy: 0.9177 - val_loss: 0.2773
+Epoch 35/50
+727/727 - 0s - 622us/step - accuracy: 0.9533 - loss: 0.1008 - val_accuracy: 0.9169 - val_loss: 0.2822
+Epoch 36/50
+727/727 - 0s - 622us/step - accuracy: 0.9538 - loss: 0.0995 - val_accuracy: 0.9171 - val_loss: 0.2851
+
+Best Classification Epoch: 31
+Validation F1: 0.322756
+
+Retraining Classification Neural Network...
+Epoch 1/31
+900/900 - 1s - 1ms/step - accuracy: 0.8069 - loss: 0.4675
+Epoch 2/31
+900/900 - 0s - 529us/step - accuracy: 0.8588 - loss: 0.3948
+Epoch 3/31
+900/900 - 0s - 524us/step - accuracy: 0.8683 - loss: 0.3598
+Epoch 4/31
+900/900 - 0s - 538us/step - accuracy: 0.8739 - loss: 0.3351
+Epoch 5/31
+900/900 - 0s - 519us/step - accuracy: 0.8786 - loss: 0.3143
+Epoch 6/31
+900/900 - 0s - 521us/step - accuracy: 0.8829 - loss: 0.2968
+Epoch 7/31
+900/900 - 0s - 517us/step - accuracy: 0.8873 - loss: 0.2808
+Epoch 8/31
+900/900 - 0s - 522us/step - accuracy: 0.8914 - loss: 0.2657
+Epoch 9/31
+900/900 - 0s - 525us/step - accuracy: 0.8951 - loss: 0.2523
+Epoch 10/31
+900/900 - 0s - 523us/step - accuracy: 0.8988 - loss: 0.2405
+Epoch 11/31
+900/900 - 0s - 520us/step - accuracy: 0.9025 - loss: 0.2297
+Epoch 12/31
+900/900 - 0s - 526us/step - accuracy: 0.9063 - loss: 0.2196
+Epoch 13/31
+900/900 - 0s - 523us/step - accuracy: 0.9095 - loss: 0.2109
+Epoch 14/31
+900/900 - 0s - 535us/step - accuracy: 0.9123 - loss: 0.2027
+Epoch 15/31
+900/900 - 0s - 518us/step - accuracy: 0.9153 - loss: 0.1951
+Epoch 16/31
+900/900 - 0s - 520us/step - accuracy: 0.9176 - loss: 0.1887
+Epoch 17/31
+900/900 - 0s - 520us/step - accuracy: 0.9199 - loss: 0.1824
+Epoch 18/31
+900/900 - 0s - 521us/step - accuracy: 0.9217 - loss: 0.1771
+Epoch 19/31
+900/900 - 0s - 517us/step - accuracy: 0.9239 - loss: 0.1714
+Epoch 20/31
+900/900 - 0s - 518us/step - accuracy: 0.9261 - loss: 0.1659
+Epoch 21/31
+900/900 - 0s - 523us/step - accuracy: 0.9278 - loss: 0.1616
+Epoch 22/31
+900/900 - 1s - 638us/step - accuracy: 0.9295 - loss: 0.1571
+Epoch 23/31
+900/900 - 1s - 563us/step - accuracy: 0.9312 - loss: 0.1529
+Epoch 24/31
+900/900 - 0s - 523us/step - accuracy: 0.9330 - loss: 0.1488
+Epoch 25/31
+900/900 - 0s - 528us/step - accuracy: 0.9346 - loss: 0.1450
+Epoch 26/31
+900/900 - 0s - 519us/step - accuracy: 0.9361 - loss: 0.1414
+Epoch 27/31
+900/900 - 0s - 522us/step - accuracy: 0.9374 - loss: 0.1385
+Epoch 28/31
+900/900 - 0s - 529us/step - accuracy: 0.9392 - loss: 0.1344
+Epoch 29/31
+900/900 - 0s - 538us/step - accuracy: 0.9406 - loss: 0.1316
+Epoch 30/31
+900/900 - 0s - 541us/step - accuracy: 0.9417 - loss: 0.1289
+Epoch 31/31
+900/900 - 0s - 536us/step - accuracy: 0.9432 - loss: 0.1255
+
+================================================================================
+NEURAL NETWORK EXPERIMENTS: WITH TRAFFIC
+================================================================================
+
+Training Regression Neural Network — With Traffic
+Epoch 1/50
+727/727 - 1s - 2ms/step - loss: 0.0996 - mae: 0.2333 - val_loss: 0.0763 - val_mae: 0.2095
+Epoch 2/50
+727/727 - 0s - 611us/step - loss: 0.0749 - mae: 0.2072 - val_loss: 0.0748 - val_mae: 0.2072
+Epoch 3/50
+727/727 - 0s - 609us/step - loss: 0.0709 - mae: 0.2016 - val_loss: 0.0746 - val_mae: 0.2069
+Epoch 4/50
+727/727 - 0s - 672us/step - loss: 0.0682 - mae: 0.1976 - val_loss: 0.0748 - val_mae: 0.2074
+Epoch 5/50
+727/727 - 0s - 610us/step - loss: 0.0661 - mae: 0.1945 - val_loss: 0.0752 - val_mae: 0.2081
+Epoch 6/50
+727/727 - 0s - 607us/step - loss: 0.0643 - mae: 0.1919 - val_loss: 0.0759 - val_mae: 0.2088
+Epoch 7/50
+727/727 - 0s - 599us/step - loss: 0.0628 - mae: 0.1897 - val_loss: 0.0764 - val_mae: 0.2095
+Epoch 8/50
+727/727 - 0s - 612us/step - loss: 0.0615 - mae: 0.1877 - val_loss: 0.0764 - val_mae: 0.2093
+
+Best Regression Epoch: 3
+Validation MSE: 14.510360
+
+Retraining Regression Neural Network...
+Epoch 1/3
+900/900 - 1s - 1ms/step - loss: 0.0934 - mae: 0.2271
+Epoch 2/3
+900/900 - 0s - 539us/step - loss: 0.0729 - mae: 0.2046
+Epoch 3/3
+900/900 - 0s - 527us/step - loss: 0.0695 - mae: 0.1998
+
+Training Classification Neural Network — With Traffic
+Epoch 1/50
+727/727 - 1s - 2ms/step - accuracy: 0.8227 - loss: 0.4511 - val_accuracy: 0.7894 - val_loss: 0.4616
+Epoch 2/50
+727/727 - 0s - 657us/step - accuracy: 0.8519 - loss: 0.3650 - val_accuracy: 0.7952 - val_loss: 0.4342
+Epoch 3/50
+727/727 - 0s - 637us/step - accuracy: 0.8643 - loss: 0.3195 - val_accuracy: 0.8006 - val_loss: 0.4216
+Epoch 4/50
+727/727 - 1s - 731us/step - accuracy: 0.8762 - loss: 0.2860 - val_accuracy: 0.8150 - val_loss: 0.3980
+Epoch 5/50
+727/727 - 1s - 772us/step - accuracy: 0.8873 - loss: 0.2585 - val_accuracy: 0.8280 - val_loss: 0.3784
+Epoch 6/50
+727/727 - 0s - 663us/step - accuracy: 0.8968 - loss: 0.2351 - val_accuracy: 0.8466 - val_loss: 0.3525
+Epoch 7/50
+727/727 - 0s - 651us/step - accuracy: 0.9048 - loss: 0.2150 - val_accuracy: 0.8602 - val_loss: 0.3322
+Epoch 8/50
+727/727 - 0s - 644us/step - accuracy: 0.9115 - loss: 0.1983 - val_accuracy: 0.8711 - val_loss: 0.3160
+Epoch 9/50
+727/727 - 0s - 637us/step - accuracy: 0.9172 - loss: 0.1842 - val_accuracy: 0.8775 - val_loss: 0.3067
+Epoch 10/50
+727/727 - 0s - 647us/step - accuracy: 0.9226 - loss: 0.1717 - val_accuracy: 0.8867 - val_loss: 0.2915
+Epoch 11/50
+727/727 - 0s - 658us/step - accuracy: 0.9277 - loss: 0.1603 - val_accuracy: 0.8932 - val_loss: 0.2797
+Epoch 12/50
+727/727 - 0s - 644us/step - accuracy: 0.9328 - loss: 0.1502 - val_accuracy: 0.8970 - val_loss: 0.2737
+Epoch 13/50
+727/727 - 0s - 638us/step - accuracy: 0.9366 - loss: 0.1411 - val_accuracy: 0.9047 - val_loss: 0.2620
+Epoch 14/50
+727/727 - 0s - 640us/step - accuracy: 0.9401 - loss: 0.1335 - val_accuracy: 0.9082 - val_loss: 0.2602
+Epoch 15/50
+727/727 - 0s - 640us/step - accuracy: 0.9431 - loss: 0.1264 - val_accuracy: 0.9101 - val_loss: 0.2604
+Epoch 16/50
+727/727 - 0s - 646us/step - accuracy: 0.9460 - loss: 0.1198 - val_accuracy: 0.9107 - val_loss: 0.2634
+Epoch 17/50
+727/727 - 0s - 637us/step - accuracy: 0.9486 - loss: 0.1140 - val_accuracy: 0.9141 - val_loss: 0.2604
+Epoch 18/50
+727/727 - 0s - 657us/step - accuracy: 0.9513 - loss: 0.1079 - val_accuracy: 0.9135 - val_loss: 0.2657
+Epoch 19/50
+727/727 - 0s - 646us/step - accuracy: 0.9534 - loss: 0.1032 - val_accuracy: 0.9147 - val_loss: 0.2695
+
+Best Classification Epoch: 14
+Validation F1: 0.307797
+
+Retraining Classification Neural Network...
+Epoch 1/14
+900/900 - 1s - 1ms/step - accuracy: 0.8232 - loss: 0.4455
+Epoch 2/14
+900/900 - 0s - 537us/step - accuracy: 0.8460 - loss: 0.3657
+Epoch 3/14
+900/900 - 0s - 533us/step - accuracy: 0.8610 - loss: 0.3225
+Epoch 4/14
+900/900 - 0s - 537us/step - accuracy: 0.8751 - loss: 0.2890
+Epoch 5/14
+900/900 - 0s - 544us/step - accuracy: 0.8854 - loss: 0.2617
+Epoch 6/14
+900/900 - 0s - 533us/step - accuracy: 0.8939 - loss: 0.2393
+Epoch 7/14
+900/900 - 0s - 536us/step - accuracy: 0.9015 - loss: 0.2206
+Epoch 8/14
+900/900 - 0s - 534us/step - accuracy: 0.9077 - loss: 0.2049
+Epoch 9/14
+900/900 - 0s - 537us/step - accuracy: 0.9135 - loss: 0.1915
+Epoch 10/14
+900/900 - 0s - 553us/step - accuracy: 0.9183 - loss: 0.1798
+Epoch 11/14
+900/900 - 0s - 546us/step - accuracy: 0.9224 - loss: 0.1690
+Epoch 12/14
+900/900 - 0s - 540us/step - accuracy: 0.9264 - loss: 0.1594
+Epoch 13/14
+900/900 - 0s - 533us/step - accuracy: 0.9303 - loss: 0.1507
+Epoch 14/14
+900/900 - 0s - 533us/step - accuracy: 0.9340 - loss: 0.1433
+
+Total Neural Network Experiment Time: 67.90 seconds
+
+Neural Network Regression Results:
+         Model Traffic Features  Best Epoch  Training Time       MSE       R2
+Neural Network  Without Traffic           5       2.799732 21.026593 0.877168
+Neural Network     With Traffic           3       1.976910 15.890699 0.907171
+
+Neural Network Classification Results:
+         Model Traffic Features  Best Epoch  Threshold  Training Time  Accuracy  Precision  Recall       F1
+Neural Network  Without Traffic          31        0.5      15.581095  0.898137   0.194743   0.589 0.292707
+Neural Network     With Traffic          14        0.5       7.451650  0.896992   0.201683   0.635 0.306135
+
+Neural Network Validation Results:
+                        Model Traffic Features  Best Epoch  Completed Epochs  Validation MSE  Validation R2  Training Time  Validation Accuracy  Validation Precision  Validation Recall  Validation F1
+    Neural Network Regression  Without Traffic           5                10       20.173923       0.899200       5.568292                  NaN                   NaN                NaN            NaN
+Neural Network Classification  Without Traffic          31                36             NaN            NaN      17.759045             0.915890              0.222222           0.589404       0.322756
+    Neural Network Regression     With Traffic           3                 8       14.510360       0.927498       4.289500                  NaN                   NaN                NaN            NaN
+Neural Network Classification     With Traffic          14                19             NaN            NaN       9.830019             0.908233              0.206991           0.600000       0.307797
+
+Neural Network Training History Summary:
+
+neural_regression_Without Traffic:
+Completed epochs: 10
+Initial training loss: 0.127321
+Final training loss: 0.087233
+Initial validation loss: 0.108827
+Lowest validation loss: 0.103734
+
+neural_classification_Without Traffic:
+Completed epochs: 36
+Initial training loss: 0.478779
+Final training loss: 0.099541
+Initial validation loss: 0.445786
+Lowest validation loss: 0.271525
+
+neural_regression_With Traffic:
+Completed epochs: 8
+Initial training loss: 0.099610
+Final training loss: 0.061506
+Initial validation loss: 0.076349
+Lowest validation loss: 0.074612
+
+neural_classification_With Traffic:
+Completed epochs: 19
+Initial training loss: 0.451120
+Final training loss: 0.103195
+Initial validation loss: 0.461642
+Lowest validation loss: 0.260188
+
+Neural Network Experiment Summary:
+Regression experiments: 2
+Classification experiments: 2
+Final trained models: 4
+Prediction sets: 4
+Training histories: 4
+
+Total Neural Network Execution Time: 67.90 seconds
+
+Neural network experiments completed successfully.
+
+Exporting neural network results...
+
+Neural network results exported successfully.
+
+Generating neural network visualizations...
+
+Neural network visualizations generated successfully.
