@@ -242,5 +242,6 @@ __marimo__/
 # Local VS Code settings
 .vscode/
 
-# Generated model predictions
+# Generated model predictions and classification scores
 /results/**/*_predictions.csv
+/results/**/*_scores.csv

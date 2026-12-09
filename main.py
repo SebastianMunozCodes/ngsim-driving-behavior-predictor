@@ -17,6 +17,8 @@ from src.classification_models import run_classification_experiments
 from src.classification_visualizations import generate_classification_visualizations
 from src.clustering_models import run_clustering_experiments
 from src.clustering_visualizations import generate_clustering_visualizations
+from src.neural_network_models import run_neural_network_experiments
+from src.neural_network_visualizations import generate_neural_network_visualizations
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="NGSIM Driving Behavior Predictor")
@@ -24,6 +26,7 @@ def parse_arguments():
     parser.add_argument("--regression", action="store_true", help="Run regression experiments")
     parser.add_argument("--classification", action="store_true", help="Run classification experiments")
     parser.add_argument("--clustering", action="store_true", help="Run clustering experiments")
+    parser.add_argument("--neural-networks", action="store_true", help="Run neural network experiments")
     parser.add_argument("--all", action="store_true", help="Run all experiments")
 
     return parser.parse_args()
@@ -45,6 +48,9 @@ def main():
     regression_visualizations_dir = visualizations_dir / "regression"
     classification_visualizations_dir = visualizations_dir / "classification"
     clustering_visualizations_dir = visualizations_dir / "clustering"
+
+    neural_network_results_dir = results_dir / "neural_networks"
+    neural_network_visualizations_dir = visualizations_dir / "neural_networks"
 
     # Load raw dataset
     print("Loading raw dataset...")
@@ -569,6 +575,124 @@ def main():
         importance_df.to_csv(clustering_results_dir / "cluster_decision_tree_feature_importance.csv", index=False)
 
         print("\nClustering results exported successfully.")
+
+    if args.neural_networks or args.all:
+        print("\n" + "=" * 80)
+        print("NEURAL NETWORK EXPERIMENTS")
+        print("=" * 80)
+
+        neural_network_results = run_neural_network_experiments(train_df, test_df)
+
+        # Display regression results
+        print("\nNeural Network Regression Results:")
+        print(neural_network_results["regression_results"].to_string(index=False))
+
+        # Display classification results
+        print("\nNeural Network Classification Results:")
+        print(neural_network_results["classification_results"].to_string(index=False))
+
+        # Display validation results
+        print("\nNeural Network Validation Results:")
+        print(neural_network_results["validation_results"].to_string(index=False))
+
+        # Display training history summaries
+        print("\nNeural Network Training History Summary:")
+
+        for experiment, history in neural_network_results["training_histories"].items():
+            print(f"\n{experiment}:")
+            print("Completed epochs:", len(history["loss"]))
+            print(f"Initial training loss: {history['loss'][0]:.6f}")
+            print(f"Final training loss: {history['loss'][-1]:.6f}")
+            print(f"Initial validation loss: {history['val_loss'][0]:.6f}")
+            print(f"Lowest validation loss: {min(history['val_loss']):.6f}")
+
+        # Display experiment verification
+        print("\nNeural Network Experiment Summary:")
+        print("Regression experiments:", len(neural_network_results["regression_results"]))
+        print("Classification experiments:", len(neural_network_results["classification_results"]))
+        print("Final trained models:", len(neural_network_results["trained_models"]))
+        print("Prediction sets:", len(neural_network_results["predictions"]))
+        print("Training histories:", len(neural_network_results["training_histories"]))
+
+        print(f"\nTotal Neural Network Execution Time: {neural_network_results['total_time']:.2f} seconds")
+
+        print("\nNeural network experiments completed successfully.")
+
+        # Export neural network results
+        print("\nExporting neural network results...")
+
+        neural_network_results_dir.mkdir(parents=True, exist_ok=True)
+
+        neural_network_results["regression_results"].to_csv(neural_network_results_dir / "neural_regression_results.csv", index=False)
+
+        neural_network_results["classification_results"].to_csv(neural_network_results_dir / "neural_classification_results.csv", index=False)
+
+        neural_network_results["validation_results"].to_csv(neural_network_results_dir / "neural_validation_results.csv", index=False)
+
+        # Export training histories
+        history_records = []
+
+        for experiment, history in neural_network_results["training_histories"].items():
+            for epoch in range(len(history["loss"])):
+                record = {
+                    "Experiment": experiment,
+                    "Epoch": epoch + 1
+                }
+
+                for metric, values in history.items():
+                    record[metric] = values[epoch]
+
+                history_records.append(record)
+
+        history_df = pd.DataFrame(history_records)
+
+        history_df.to_csv(neural_network_results_dir / "neural_training_histories.csv", index=False)
+
+        # Export regression predictions
+        regression_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_speed_3s"]].copy()
+
+        for experiment, predictions in neural_network_results["predictions"].items():
+            if experiment.startswith("neural_regression"):
+                regression_predictions_df[experiment] = predictions
+
+        regression_predictions_df.to_csv(neural_network_results_dir / "neural_regression_predictions.csv", index=False)
+
+        # Export classification predictions
+        classification_predictions_df = test_df[["Vehicle_ID", "Global_Time", "target_lane_change_3s"]].copy()
+
+        for experiment, predictions in neural_network_results["predictions"].items():
+            if experiment.startswith("neural_classification"):
+                classification_predictions_df[experiment] = predictions
+
+        classification_predictions_df.to_csv(neural_network_results_dir / "neural_classification_predictions.csv", index=False)
+
+        # Export classification scores
+        classification_scores_df = test_df[["Vehicle_ID", "Global_Time", "target_lane_change_3s"]].copy()
+
+        for experiment, scores in neural_network_results["classification_probabilities"].items():
+            classification_scores_df[experiment] = scores
+
+        classification_scores_df.to_csv(neural_network_results_dir / "neural_classification_scores.csv", index=False)
+
+        # Export execution summary
+        execution_summary = pd.DataFrame([{
+            "Regression Experiments": len(neural_network_results["regression_results"]),
+            "Classification Experiments": len(neural_network_results["classification_results"]),
+            "Final Trained Models": len(neural_network_results["trained_models"]),
+            "Training Histories": len(neural_network_results["training_histories"]),
+            "Total Execution Time": neural_network_results["total_time"]
+        }])
+
+        execution_summary.to_csv(neural_network_results_dir / "neural_execution_summary.csv", index=False)
+
+        print("\nNeural network results exported successfully.")
+
+        # Generate neural network visualizations
+        print("\nGenerating neural network visualizations...")
+
+        generate_neural_network_visualizations(neural_network_results, test_df, neural_network_visualizations_dir)
+
+        print("\nNeural network visualizations generated successfully.")
 
         
 if __name__ == "__main__":
