@@ -9,7 +9,7 @@ from src.experiment_runner import (
     execute_neural_networks,
     execute_comparative_evaluation
 )
-
+from src.interactive_menu import run_interactive_menu
 
 def parse_arguments():
     """Parse command-line arguments."""
@@ -34,6 +34,11 @@ def main():
     project_root = Path(__file__).resolve().parent
     results_dir = project_root / "results"
     visualizations_dir = project_root / "visualizations"
+
+    # Launch interactive menu if no CLI arguments are provided
+    if not any([args.regression, args.classification, args.clustering, args.neural_networks, args.compare, args.all]):
+        run_interactive_menu(project_root)
+        return
 
     # Run standalone comparative evaluation
     if args.compare and not any([args.regression, args.classification, args.clustering, args.neural_networks, args.all]):
