@@ -163,6 +163,16 @@ The project contains 116 automated tests covering data loading, preprocessing, p
 
 ## 9. CodeBench Execution
 
+### Extract the Source Code
+
+If using the submitted ZIP file, extract it using Python's built-in ZIP utility:
+
+```bash
+python3 -m zipfile -e ngsim-driving-behavior-predictor.zip .
+```
+
+Navigate to the extracted project directory before continuing.
+
 ### Environment Setup
 
 CodeBench uses a shared Python environment that may not contain all the required dependencies. An isolated virtual environment is recommended to avoid dependency conflicts.
@@ -250,10 +260,25 @@ source ~/.venvs/ngsim/bin/activate
 
 Then navigate to the project root directory and execute the desired command.
 
+The complete experimental pipeline may require approximately 20–30 minutes
+or longer in CodeBench, depending on available computational resources and
+server load. This is primarily due to five-fold cross-validation,
+hyperparameter tuning, clustering, and neural network training.
+
+Progress is displayed in the terminal throughout execution.
+
 ### Additional Notes
 
-- The dependency installation and core library imports have been successfully verified in the CodeBench Linux environment using Python 3.12.3.
+- The complete experimental pipeline has been successfully executed and
+  verified in CodeBench using Python 3.12.3.
+- All 116 automated tests passed on both macOS and CodeBench.
+- The complete pipeline generates 34 experimental CSV files, 34 experimental
+  visualizations, and two processed datasets.
+- Seven additional exploratory and target construction visualizations are
+  included in the repository.
 - GPU hardware is not required.
 - TensorFlow and its dependencies may require a substantial initial download.
-- Execution time and numerical results may vary slightly depending on the hardware and operating environment.
-- The virtual environment is stored outside the project directory and should not be included in the submission.
+- Execution time and numerical results may vary depending on the hardware
+  and operating environment.
+- The virtual environment is stored outside the project directory and
+  should not be included in the submission.
