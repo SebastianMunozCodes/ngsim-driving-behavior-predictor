@@ -198,7 +198,7 @@ def plot_cluster_classification_comparison(classification_results: pd.DataFrame,
     plt.savefig(output_dir / "cluster_classification_comparison.png", dpi=300)
     plt.close()
 
-def generate_clustering_visualizations(clustering_results: dict, classification_results: pd.DataFrame, output_dir: Path):
+def generate_clustering_visualizations(clustering_results: dict, classification_results: pd.DataFrame | None, output_dir: Path):
     output_dir.mkdir(parents=True, exist_ok=True)
 
     plot_kmeans_elbow(clustering_results["kmeans_tuning_results"], clustering_results["best_k"], output_dir)
@@ -221,5 +221,6 @@ def generate_clustering_visualizations(clustering_results: dict, classification_
 
     plot_clustering_comparison(clustering_results["comparison_results"], output_dir)
 
-    plot_cluster_classification_comparison(classification_results, clustering_results["classification_results"], output_dir)
+    if classification_results is not None:
+        plot_cluster_classification_comparison(classification_results, clustering_results["classification_results"], output_dir)
 
