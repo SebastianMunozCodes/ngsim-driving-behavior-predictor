@@ -17,8 +17,9 @@ from src.classification_models import run_classification_experiments
 from src.classification_visualizations import generate_classification_visualizations
 from src.clustering_models import run_clustering_experiments
 from src.clustering_visualizations import generate_clustering_visualizations
-from src.neural_network_models import run_neural_network_experiments
-from src.neural_network_visualizations import generate_neural_network_visualizations
+from src.comparative_evaluation import run_comparative_evaluation
+from src.comparative_evaluation import export_comparative_results
+from src.comparative_visualizations import generate_comparative_visualizations
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="NGSIM Driving Behavior Predictor")
@@ -27,9 +28,31 @@ def parse_arguments():
     parser.add_argument("--classification", action="store_true", help="Run classification experiments")
     parser.add_argument("--clustering", action="store_true", help="Run clustering experiments")
     parser.add_argument("--neural-networks", action="store_true", help="Run neural network experiments")
-    parser.add_argument("--all", action="store_true", help="Run all experiments")
+    parser.add_argument("--compare", action="store_true", help="Run comparative evaluation using saved experimental results")
+    parser.add_argument("--all", action="store_true", help="Run all experiments and comparative evaluation")
 
     return parser.parse_args()
+
+def execute_comparative_evaluation(results_dir: Path, visualizations_dir: Path):
+    print("\n" + "=" * 80)
+    print("COMPREHENSIVE COMPARATIVE EVALUATION")
+    print("=" * 80)
+
+    comparative_results = run_comparative_evaluation(results_dir)
+
+    for name, results_df in comparative_results.items():
+        print("\n" + name.upper().replace("_", " ") + ":")
+        print(results_df.to_string(index=False))
+
+    print("\nExporting comparative results...")
+
+    export_comparative_results(comparative_results, results_dir / "comparative")
+
+    print("\nGenerating comparative visualizations...")
+
+    generate_comparative_visualizations(comparative_results, visualizations_dir / "comparative")
+
+    print("\nComparative evaluation completed successfully.")
 
 def main():
     args = parse_arguments()
@@ -51,6 +74,11 @@ def main():
 
     neural_network_results_dir = results_dir / "neural_networks"
     neural_network_visualizations_dir = visualizations_dir / "neural_networks"
+
+    # Run standalone comparative evaluation without loading the dataset
+    if args.compare and not any([args.regression, args.classification, args.clustering, args.neural_networks, args.all]):
+        execute_comparative_evaluation(results_dir, visualizations_dir)
+        return
 
     # Load raw dataset
     print("Loading raw dataset...")
@@ -577,6 +605,9 @@ def main():
         print("\nClustering results exported successfully.")
 
     if args.neural_networks or args.all:
+        from src.neural_network_models import run_neural_network_experiments
+        from src.neural_network_visualizations import generate_neural_network_visualizations
+
         print("\n" + "=" * 80)
         print("NEURAL NETWORK EXPERIMENTS")
         print("=" * 80)
@@ -693,6 +724,9 @@ def main():
         generate_neural_network_visualizations(neural_network_results, test_df, neural_network_visualizations_dir)
 
         print("\nNeural network visualizations generated successfully.")
+
+    if args.compare or args.all:
+        execute_comparative_evaluation(results_dir, visualizations_dir)
 
         
 if __name__ == "__main__":
