@@ -153,6 +153,8 @@ The notebooks are supplementary and are not required to execute the main experim
 
 ## 8. Automated Tests
 
+Run the complete experimental pipeline before executing the automated test suite, as the comparative evaluation tests require previously generated experimental results.
+
 Run the complete automated test suite:
 
 ```bash
@@ -245,6 +247,8 @@ MPLBACKEND=Agg python3 main.py
 Select option 6 to run all experiments.
 
 ### Run Automated Tests
+
+Ensure that the complete experimental pipeline has successfully finished before running the automated tests.
 
 ```bash
 MPLBACKEND=Agg python3 -m unittest discover -s tests -v
